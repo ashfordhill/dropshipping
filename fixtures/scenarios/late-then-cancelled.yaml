@@ -1,0 +1,13 @@
+name: late-then-cancelled
+title: The order ships late and the customer cancels
+summary: The vendor confirms the order but does not ship by the ship-by date. The customer is sent a delay notice with a new date no more than 30 days out and a one-click cancel link. They use it, the order is refunded, and the refund email is sent.
+lines:
+  - { sku: SIM-A, quantity: 1 }
+vendors:
+  primary:
+    place:
+      - { status: placed, costCents: 640 }
+    confirm: { afterDays: 0.5 }
+customer:
+  cancelAfterNotice: true
+  afterDays: 3

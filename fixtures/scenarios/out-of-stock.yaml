@@ -1,0 +1,16 @@
+name: out-of-stock
+title: The first vendor is out of stock
+summary: The primary vendor rejects the order as out of stock. The router falls back to the second vendor offer, which places, ships and delivers it.
+lines:
+  - { sku: SIM-A, quantity: 1 }
+vendors:
+  primary:
+    place:
+      - { status: rejected, reason: out_of_stock, detail: Sold out until next month }
+  fallback:
+    place:
+      - { status: placed, costCents: 720 }
+    confirm: { afterDays: 0.5 }
+    ship:
+      - { afterDays: 1.5, carrier: Demo Post, tracking: DP200300400 }
+    deliver: { afterDays: 10 }

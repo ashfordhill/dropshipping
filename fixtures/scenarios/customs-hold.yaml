@@ -1,0 +1,13 @@
+name: customs-hold
+title: The parcel waits at customs
+summary: The vendor ships on time but the parcel is held at customs, so it is delivered 41 days later. That is inside the 60-day delivery window, so no task is opened and the customer sees the carrier's note on the status page.
+lines:
+  - { sku: SIM-A, quantity: 1 }
+vendors:
+  primary:
+    place:
+      - { status: placed, costCents: 640 }
+    confirm: { afterDays: 0.5 }
+    ship:
+      - { afterDays: 1.5, carrier: Demo Post, tracking: DP600700800, note: Held at customs for inspection }
+    deliver: { afterDays: 43 }

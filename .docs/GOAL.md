@@ -88,3 +88,6 @@ Frozen contract for the storefront build relay. The clause groups below are mirr
 ## Amendments
 
 Append only, newest last. Format: `- YYYY-MM-DD — <clause IDs> — <decision and new wording> — approved by user`.
+- 2026-11-22 — AQ-03 (new) — The Worker reads the base URL of every outside HTTP service it calls (the Stripe API, each vendor API, the operator notification webhook) from configuration, defaulting to the real service, so a test can point it at a stand-in server. — approved by user
+- 2026-11-23 — OF-05 (clarified) — The auto-pay spending limit caps each payment. With auto-pay on for a vendor, a payment at or below that vendor's limit is made automatically, and a payment above it always waits for operator approval. — approved by user
+- 2026-11-23 — OF-02 (clarified) — The cron job that polls API vendors for order status and tracking runs every 30 minutes. — approved by user

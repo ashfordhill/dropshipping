@@ -1,0 +1,4 @@
+[
+  { "id": "demo-vendor-a", "name": "Demo Vendor A", "notes": "Made-up primary vendor for the demo catalog.", "scenario": "happy-path" },
+  { "id": "demo-vendor-b", "name": "Demo Vendor B", "notes": "Made-up fallback vendor for the demo catalog.", "scenario": "happy-path" }
+]

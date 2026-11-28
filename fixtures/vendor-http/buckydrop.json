@@ -1,0 +1,54 @@
+{
+  "_about": "Made-up BuckyDrop OpenAPI v2 answers, shaped as BuckyDrop's published reference documents them (envelope: success, code, info, data, currentTime; failures are HTTP 200). Codes, ids and tracking numbers are invented, except the documented error codes 70010136, 70010102 and 70000016.",
+  "createOk": { "success": true, "code": 0, "info": "success", "currentTime": 1764315172627, "data": { "partnerOrderNo": "{partnerOrderNo}", "shopOrderNo": "CO100000000000000001", "currency": "CNY" } },
+  "alreadyCreated": { "success": false, "code": 70010136, "info": "partnerOrderNo has been used", "currentTime": 1764315172627 },
+  "concurrentDuplicate": { "success": false, "code": 70010102, "info": "duplicate submission in progress", "currentTime": 1764315172627 },
+  "badSign": { "success": false, "code": 70000016, "info": "sign is not correct", "currentTime": 1764315172627 },
+  "lowBalance": { "success": false, "code": 70000028, "info": "insufficient balance, please recharge", "currentTime": 1764315172627 },
+  "detailCreated": { "success": true, "code": 0, "currentTime": 1764315172627, "data": { "shopOrderInfo": { "partnerOrderNo": "{partnerOrderNo}", "shopOrderNo": "CO100000000000000001" } } },
+  "detailOrdered": {
+    "success": true,
+    "code": 0,
+    "currentTime": 1764315172627,
+    "data": {
+      "shopOrderInfo": { "partnerOrderNo": "{partnerOrderNo}", "shopOrderNo": "CO100000000000000001" },
+      "soOrderInfo": { "soOrderCode": "S3115729526001", "orderStatus": 1 },
+      "poOrderList": [{ "orderCode": "P100001", "orderStatus": 5 }]
+    }
+  },
+  "detailShipped": {
+    "success": true,
+    "code": 0,
+    "currentTime": 1764315172627,
+    "data": {
+      "shopOrderInfo": { "partnerOrderNo": "{partnerOrderNo}", "shopOrderNo": "CO100000000000000001" },
+      "soOrderInfo": { "soOrderCode": "S3115729526001", "orderStatus": 1 },
+      "poOrderList": [{ "orderCode": "P100001", "orderStatus": 6 }],
+      "orderPackageList": [{ "packageInfo": { "packageCode": "PG5241721722325" } }]
+    }
+  },
+  "detailCancelled": {
+    "success": true,
+    "code": 0,
+    "currentTime": 1764315172627,
+    "data": { "shopOrderInfo": { "partnerOrderNo": "{partnerOrderNo}" }, "soOrderInfo": { "soOrderCode": "S3115729526001", "orderStatus": 2 }, "poOrderList": [] }
+  },
+  "detailNotFound": { "success": false, "code": 70010100, "info": "order not found", "currentTime": 1764315172627 },
+  "trackingInTransit": {
+    "success": true,
+    "code": 0,
+    "currentTime": 1764315172627,
+    "data": { "traceNo": "BD-TRACE-1", "serviceName": "Demo Line", "carrierTraceNo": "DEMOBD987654321", "traceStatus": 1, "destinationTraceInfo": { "carrierName": "Demo Post", "carrierTraceNo": "DEMOBD987654321", "traceNodes": [] } }
+  },
+  "trackingDelivered": {
+    "success": true,
+    "code": 0,
+    "currentTime": 1764315172627,
+    "data": { "traceNo": "BD-TRACE-1", "serviceName": "Demo Line", "carrierTraceNo": "DEMOBD987654321", "traceStatus": 3, "destinationTraceInfo": { "carrierName": "Demo Post", "carrierTraceNo": "DEMOBD987654321", "traceNodes": [] } }
+  },
+  "cancelOk": { "success": true, "code": 0, "currentTime": 1764315172627, "data": null },
+  "cancelRefused": { "success": false, "code": 10010109, "info": "order already submitted for purchasing", "currentTime": 1764315172627 },
+  "webhookParcelShipped": { "notifyType": "16", "notifyBody": { "event": "package.status.update", "data": { "packageCode": "PG5241721722325", "outboundType": 1, "status": 3, "partnerOrderNoList": ["{partnerOrderNo}"], "updateTime": 1764315172627 } } },
+  "webhookOrderCancelled": { "notifyType": "10", "notifyBody": { "event": "order.updated", "data": { "partnerOrderNo": "{partnerOrderNo}", "orderInfoList": [{ "orderCode": "P100001", "orderStatus": 8, "orderTime": "1764315172627" }] } } },
+  "webhookPaymentSuccess": { "notifyType": "17", "notifyBody": { "tradeType": 1, "orderType": 1, "businessType": 101, "orderNo": "P100001", "feeType": 1, "productFee": 12.5 } }
+}

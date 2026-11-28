@@ -1,0 +1,56 @@
+{
+  "_about": "Made-up CJdropshipping API 2.0 answers, shaped as CJ's published reference documents them (envelope: code, result, message, data, requestId). Ids, amounts and tracking numbers are invented.",
+  "getAccessToken": {
+    "code": 200,
+    "result": true,
+    "message": "Success",
+    "data": {
+      "openId": 900100200,
+      "accessToken": "cj-access-token-1",
+      "accessTokenExpiryDate": "2099-01-01T00:00:00+08:00",
+      "refreshToken": "cj-refresh-token-1",
+      "refreshTokenExpiryDate": "2099-06-01T00:00:00+08:00",
+      "createDate": "2098-07-01T00:00:00+08:00"
+    },
+    "requestId": "req-0001"
+  },
+  "refreshAccessToken": {
+    "code": 200,
+    "result": true,
+    "message": "Success",
+    "data": {
+      "accessToken": "cj-access-token-2",
+      "accessTokenExpiryDate": "2099-01-01T00:00:00+08:00",
+      "refreshToken": "cj-refresh-token-2",
+      "refreshTokenExpiryDate": "2099-06-01T00:00:00+08:00",
+      "createDate": "2098-07-01T00:00:00+08:00"
+    },
+    "requestId": "req-0002"
+  },
+  "createOrderV2": {
+    "code": 200,
+    "result": true,
+    "message": "Success",
+    "data": {
+      "orderId": "CJ-ORDER-7001",
+      "shipmentOrderId": "CJ-SHIP-7001",
+      "productAmount": "6.40",
+      "orderAmount": "8.15",
+      "orderStatus": "CREATED"
+    },
+    "requestId": "req-0003",
+    "success": true
+  },
+  "payBalanceV2": { "code": 200, "result": true, "message": "Success", "data": null, "requestId": "req-0004" },
+  "orderNotFound": { "code": 1600300, "result": false, "message": "Order not found", "data": null, "requestId": "req-0005" },
+  "authFailed": { "code": 1600001, "result": false, "message": "Authentication failed", "data": null, "requestId": "req-0006" },
+  "systemBusy": { "code": 1600000, "result": false, "message": "System busy", "data": null, "requestId": "req-0007" },
+  "paramError": { "code": 1600100, "result": false, "message": "Param error", "data": null, "requestId": "req-0008" },
+  "detailByStatus": {
+    "UNPAID": { "orderStatus": "UNPAID", "trackNumber": null, "trackingProvider": null, "logisticName": "Demo Packet" },
+    "UNSHIPPED": { "orderStatus": "UNSHIPPED", "subStatus": "PROCESSING", "trackNumber": null, "trackingProvider": null, "logisticName": "Demo Packet" },
+    "SHIPPED": { "orderStatus": "SHIPPED", "trackNumber": "DEMOCJ123456789", "trackingProvider": "Demo Post", "logisticName": "Demo Packet" },
+    "DELIVERED": { "orderStatus": "DELIVERED", "trackNumber": "DEMOCJ123456789", "trackingProvider": "Demo Post", "logisticName": "Demo Packet" },
+    "CANCELLED": { "orderStatus": "CANCELLED", "trackNumber": null, "trackingProvider": null, "logisticName": "Demo Packet" }
+  }
+}

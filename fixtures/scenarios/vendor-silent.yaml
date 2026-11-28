@@ -1,0 +1,9 @@
+name: vendor-silent
+title: The vendor goes silent
+summary: The vendor takes the order but never confirms it. After a day the workflow opens an operator task and the order needs attention. Nobody answers before the ship-by date, so the order is cancelled and refunded and the customer is told.
+lines:
+  - { sku: SIM-A, quantity: 1 }
+vendors:
+  primary:
+    place:
+      - { status: placed, costCents: 640 }

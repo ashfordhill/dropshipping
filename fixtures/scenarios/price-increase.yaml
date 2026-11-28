@@ -1,0 +1,17 @@
+name: price-increase
+title: The vendor raises its price
+summary: The only vendor rejects the order because its price changed. With no fallback, the order needs attention and an operator task is opened. The operator approves a retry, the vendor accepts at the new price, and the order ships and is delivered.
+lines:
+  - { sku: SIM-A, quantity: 1 }
+vendors:
+  primary:
+    place:
+      - { status: rejected, reason: price_changed, detail: Price rose from 6.40 to 8.90 }
+      - { status: placed, costCents: 890 }
+    confirm: { afterDays: 1 }
+    ship:
+      - { afterDays: 1.8, carrier: Demo Post, tracking: DP300400500 }
+    deliver: { afterDays: 8 }
+operator:
+  action: retry
+  afterDays: 0.5

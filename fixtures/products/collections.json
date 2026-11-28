@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "desk-toys",
+    "title": "Desk toys",
+    "description": "Fidgets and mini builds for busy hands."
+  },
+  {
+    "slug": "science-kits",
+    "title": "Science kits",
+    "description": "Hands-on experiments for ages 14 and up."
+  },
+  {
+    "slug": "light-and-glow",
+    "title": "Light and glow",
+    "description": "Lamps and gadgets that brighten a desk."
+  },
+  {
+    "slug": "gift-bundles",
+    "title": "Gift bundles",
+    "description": "Ready-to-wrap sets."
+  },
+  {
+    "slug": "desk-accessories",
+    "title": "Desk accessories",
+    "description": "Small tools that keep a desk calm and tidy."
+  },
+  {
+    "slug": "science-gadgets",
+    "title": "Science gadgets",
+    "description": "Pocket-sized tools for looking closer."
+  },
+  {
+    "slug": "lighting",
+    "title": "Lighting",
+    "description": "Task lamps and ambient lights."
+  }
+]

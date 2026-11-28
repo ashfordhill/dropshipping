@@ -6,6 +6,21 @@ Have a non-SWE friend who wants to trial doing something like the above diagram,
 
 Besides having a website for listing products and placing orders, it would be ideal to have the UI support different skins so that multiple "brands" could be created pretty easily, since consumer interests are sensitive to change with trends.
 
+## Run the demo storefront
+
+This repo uses line 2 of the dropshipping trial, from commit `4e1cce7`. Both demo brands share one catalog, checkout, fulfillment workflow, and operator console. Each brand supplies its own theme, home sections, and product selection.
+
+From a fresh checkout with Node.js 24, run these commands in order. Seeding loads the demo brands and replaces the local catalog with fixture products.
+
+```sh
+npm ci
+npm run db:migrate:local
+npm run db:seed:local
+npm run dev
+```
+
+Open [Sunny Demo Co.](http://demo.localhost:5173/) or [Slate Demo Studio](http://demo-alt.localhost:5173/). The demo uses fake checkout. You can follow an order in the [operator console](http://demo.localhost:5173/admin/) and read its confirmation in the [local email outbox](http://demo.localhost:5173/dev/outbox).
+
 ## Jeeves Diagram
 
 ### v1

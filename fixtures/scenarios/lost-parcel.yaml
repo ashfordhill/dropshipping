@@ -1,0 +1,12 @@
+name: lost-parcel
+title: The parcel is lost in transit
+summary: The vendor ships with tracking, but no delivery is ever confirmed. After 60 days the workflow opens an operator task to chase the carrier. The order stays shipped, because a refund after shipping is an operator decision.
+lines:
+  - { sku: SIM-A, quantity: 1 }
+vendors:
+  primary:
+    place:
+      - { status: placed, costCents: 640 }
+    confirm: { afterDays: 0.5 }
+    ship:
+      - { afterDays: 1.5, carrier: Demo Post, tracking: DP500600700 }

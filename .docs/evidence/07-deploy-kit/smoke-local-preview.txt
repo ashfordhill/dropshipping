@@ -1,0 +1,12 @@
+smoke: http://demo.localhost:8788
+ok   health
+ok   home page is branded HTML
+ok   robots.txt
+ok   sitemap.xml
+ok   product page has meta tags and JSON-LD (CT-05) - /products/assisted-desktop-mwtv7s21
+ok   unknown API path is a JSON 404
+ok   Stripe webhook is reachable and rejects an unsigned call
+ok   development routes are off
+ok   /api/admin/me is closed without an Access token - answered 503
+ok   /admin/ is closed without an Access token - answered 503
+smoke: all 10 checks passed

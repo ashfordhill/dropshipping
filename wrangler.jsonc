@@ -7,10 +7,19 @@
   "workers_dev": false,
   "preview_urls": false,
   "keep_vars": true,
+  // Slice 1 sent only /api/* to the Worker. Slice 2 sends every page request there so the
+  // brand can be inlined into the HTML (BT-02); hashed build assets still skip the Worker.
   "assets": {
+    "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/*", "!/assets/*"]
   },
+  // Safe default: anything built or deployed from this file is production, so the ?brand=
+  // override (BT-02) and any development bypass stay off. Local runs opt in to "development"
+  // in vite.config.ts and playwright.config.ts; unit tests use "test" in vitest.config.ts.
+  // PAYMENTS_MODE (CP-04): "stripe" here; "fake" is set only for local and end-to-end runs and the
+  // Worker refuses it unless APP_ENV is development or test.
+  "vars": { "APP_ENV": "production", "PAYMENTS_MODE": "stripe" },
   "d1_databases": [
     {
       "binding": "DB",
@@ -33,5 +42,85 @@
       "class_name": "OrderWorkflow"
     }
   ],
-  "send_email": [{ "name": "EMAIL" }]
+  "send_email": [{ "name": "EMAIL" }],
+  // Slice 9: every 30 minutes the Worker asks the API vendors (CJ, BuckyDrop) where their open orders are.
+  // Slice 11: the second trigger is the daily personal data cleanup (03:17 UTC).
+  "triggers": { "crons": ["*/30 * * * *", "17 3 * * *"] },
+  // Slice 11: Workers logs and traces, kept for the Cloudflare dashboard's Observability tab.
+  "observability": { "enabled": true, "head_sampling_rate": 1 },
+  // OF-07: the order lookup is rate-limited per client address (10 requests per minute). Slice 11 adds a limit
+  // on creating checkout sessions (30 per minute per address).
+  "ratelimits": [
+    {
+      "name": "LOOKUP_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 10, "period": 60 }
+    },
+    {
+      "name": "CHECKOUT_LIMITER",
+      "namespace_id": "1011",
+      "simple": { "limit": 30, "period": 60 }
+    }
+  ],
+  // Slice 7: deployed environments. Wrangler does not inherit bindings, so each one lists them all. Both are
+  // production-mode Workers (no ?brand= override, no fake payments); they differ in name, resources, and the
+  // Stripe keys set as secrets (test keys on preview, live keys on production). No routes (AD-03): the owner
+  // attaches domains in the dashboard. The D1 ids are placeholders; DEPLOY.md says where the real ones go.
+  // Select one with `CLOUDFLARE_ENV=<name>` at build time (npm run deploy:preview / deploy:production).
+  "env": {
+    "preview": {
+      "name": "storefront-preview",
+      "workers_dev": false,
+      "preview_urls": false,
+      "keep_vars": true,
+      "vars": { "APP_ENV": "production", "PAYMENTS_MODE": "stripe" },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "storefront-preview",
+          "database_id": "00000000-0000-4000-8000-000000000000",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "storefront-media-preview" }],
+      "workflows": [{ "name": "order-workflow-preview", "binding": "ORDER_WORKFLOW", "class_name": "OrderWorkflow" }],
+      "send_email": [{ "name": "EMAIL" }],
+      "triggers": { "crons": ["*/30 * * * *", "17 3 * * *"] },
+      "observability": { "enabled": true, "head_sampling_rate": 1 },
+      // Slice 8: Workers AI, for the optional listing draft in the sourcing screens. Deployed environments only:
+      // a local run has no AI binding and the draft button then says so.
+      "ai": { "binding": "AI" },
+      "ratelimits": [
+        { "name": "LOOKUP_LIMITER", "namespace_id": "1002", "simple": { "limit": 10, "period": 60 } },
+        { "name": "CHECKOUT_LIMITER", "namespace_id": "1012", "simple": { "limit": 30, "period": 60 } }
+      ]
+    },
+    "production": {
+      "name": "storefront-production",
+      "workers_dev": false,
+      "preview_urls": false,
+      "keep_vars": true,
+      "vars": { "APP_ENV": "production", "PAYMENTS_MODE": "stripe" },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "storefront-production",
+          "database_id": "00000000-0000-4000-8000-000000000000",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "storefront-media-production" }],
+      "workflows": [{ "name": "order-workflow-production", "binding": "ORDER_WORKFLOW", "class_name": "OrderWorkflow" }],
+      "send_email": [{ "name": "EMAIL" }],
+      "triggers": { "crons": ["*/30 * * * *", "17 3 * * *"] },
+      "observability": { "enabled": true, "head_sampling_rate": 1 },
+      // Slice 8: Workers AI, for the optional listing draft in the sourcing screens. Deployed environments only:
+      // a local run has no AI binding and the draft button then says so.
+      "ai": { "binding": "AI" },
+      "ratelimits": [
+        { "name": "LOOKUP_LIMITER", "namespace_id": "1003", "simple": { "limit": 10, "period": 60 } },
+        { "name": "CHECKOUT_LIMITER", "namespace_id": "1013", "simple": { "limit": 30, "period": 60 } }
+      ]
+    }
+  }
 }

@@ -1,0 +1,13 @@
+name: happy-path
+title: Everything goes to plan
+summary: The vendor accepts the order, confirms it within a day, ships it within the ship-by date, and the parcel is delivered.
+lines:
+  - { sku: SIM-A, quantity: 1 }
+vendors:
+  primary:
+    place:
+      - { status: placed, costCents: 640 }
+    confirm: { afterDays: 0.5 }
+    ship:
+      - { afterDays: 1.5, carrier: Demo Post, tracking: DP100200300 }
+    deliver: { afterDays: 9 }

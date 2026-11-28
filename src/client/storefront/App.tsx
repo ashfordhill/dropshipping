@@ -1,47 +1,51 @@
-import Box from "@mui/material/Box";
 import CssBaseline from "@mui/material/CssBaseline";
-import Typography from "@mui/material/Typography";
 import { ThemeProvider } from "@mui/material/styles";
-import { useEffect, useState } from "react";
-import { HEALTH_PATH, type HealthResponse } from "../../shared/health";
-import { theme } from "./theme";
+import { useMemo } from "react";
+import { Route, Routes } from "react-router";
+import type { BrandConfig } from "../../shared/brand/schema.ts";
+import { BrandProvider } from "../brand/BrandContext";
+import { createBrandTheme } from "../brand/theme";
+import { ConsentBanner, ConsentProvider } from "../consent/consent";
+import { Layout } from "./Layout";
+import { HomePage } from "./pages/Home";
+import { PolicyPage } from "./pages/Policy";
+import { CollectionPage } from "./pages/Collection";
+import { ProductPage } from "./pages/Product";
+import { SearchPage } from "./pages/Search";
+import { NotFoundPage } from "./pages/Simple";
+import { CartPage } from "./pages/Cart";
+import { CheckoutSuccessPage, FakeCheckoutPage } from "./pages/Checkout";
+import { OrderActionPage } from "./pages/OrderAction";
+import { OrderLookupPage } from "./pages/OrderLookup";
+import { OutboxPage } from "./pages/Outbox";
 
-type ApiStatus = "checking" | "ok" | "unavailable";
-
-const statusText: Record<ApiStatus, string> = {
-  checking: "Checking the storefront API.",
-  ok: "The storefront API is responding.",
-  unavailable: "The storefront API is unavailable.",
-};
-
-export function App() {
-  const [status, setStatus] = useState<ApiStatus>("checking");
-
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch(HEALTH_PATH, { signal: controller.signal })
-      .then(async (response) => {
-        if (!response.ok) throw new Error("Health check failed");
-        const body = (await response.json()) as HealthResponse;
-        if (!body.ok) throw new Error("Health check failed");
-        setStatus("ok");
-      })
-      .catch((error: unknown) => {
-        if (error instanceof DOMException && error.name === "AbortError") return;
-        setStatus("unavailable");
-      });
-    return () => controller.abort();
-  }, []);
-
+export function App({ brand }: { brand: BrandConfig }) {
+  const theme = useMemo(() => createBrandTheme(brand), [brand]);
   return (
-    <ThemeProvider theme={theme}>
-      <CssBaseline />
-      <Box component="main" sx={{ maxWidth: 720, px: 2, py: 3 }}>
-        <Typography component="h1" variant="h1" sx={{ fontSize: "2rem", fontWeight: 650, mb: 1 }}>
-          Storefront
-        </Typography>
-        <Typography role="status">{statusText[status]}</Typography>
-      </Box>
-    </ThemeProvider>
+    <BrandProvider brand={brand}>
+      <ThemeProvider theme={theme}>
+        <CssBaseline />
+        <ConsentProvider brandSlug={brand.slug}>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route index element={<HomePage />} />
+            <Route path="policies/:slug" element={<PolicyPage />} />
+            <Route path="collections/:slug" element={<CollectionPage />} />
+            <Route path="products/:slug" element={<ProductPage />} />
+            <Route path="search" element={<SearchPage />} />
+            <Route path="cart" element={<CartPage />} />
+            <Route path="checkout/success" element={<CheckoutSuccessPage />} />
+            <Route path="checkout/fake/:id" element={<FakeCheckoutPage />} />
+            <Route path="orders/lookup" element={<OrderLookupPage />} />
+            <Route path="orders/cancel" element={<OrderActionPage kind="cancel" />} />
+            <Route path="orders/keep" element={<OrderActionPage kind="keep" />} />
+            <Route path="dev/outbox" element={<OutboxPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
+        </Routes>
+        <ConsentBanner />
+        </ConsentProvider>
+      </ThemeProvider>
+    </BrandProvider>
   );
 }

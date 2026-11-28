@@ -1,0 +1,146 @@
+{
+  "slug": "demo",
+  "name": "Sunny Demo Co.",
+  "tagline": "Bright gadgets for curious desks",
+  "hostnames": [
+    "demo.localhost",
+    "demo.example.test"
+  ],
+  "orderPrefix": "SUN",
+  "layoutPreset": "playful",
+  "theme": {
+    "palette": {
+      "primary": "#b4380a",
+      "secondary": "#6b4f1d",
+      "background": "#fff8e7",
+      "surface": "#ffffff",
+      "text": "#2b2118"
+    },
+    "fonts": {
+      "heading": "Trebuchet MS, Verdana, sans-serif",
+      "body": "Verdana, Geneva, sans-serif"
+    },
+    "cornerRadius": 20
+  },
+  "assets": {
+    "logo": "logo.svg",
+    "favicon": "favicon.svg"
+  },
+  "seo": {
+    "title": "Sunny Demo Co. | Bright gadgets for curious desks",
+    "description": "A made-up demo storefront for desk accessories and science gadgets."
+  },
+  "home": [
+    {
+      "type": "hero",
+      "headline": "Little gadgets, big curiosity",
+      "subhead": "Desk accessories and science toys picked by hand for ages 14 and up.",
+      "ctaLabel": "Browse collections",
+      "ctaHref": "#collections"
+    },
+    {
+      "type": "collectionGrid",
+      "id": "collections",
+      "title": "Shop by collection",
+      "items": [
+        {
+          "slug": "desk-toys",
+          "label": "Desk toys",
+          "blurb": "Fidgets and mini builds for busy hands."
+        },
+        {
+          "slug": "science-kits",
+          "label": "Science kits",
+          "blurb": "Hands-on experiments for ages 14+."
+        },
+        {
+          "slug": "light-and-glow",
+          "label": "Light and glow",
+          "blurb": "Lamps and gadgets that brighten a desk."
+        },
+        {
+          "slug": "gift-bundles",
+          "label": "Gift bundles",
+          "blurb": "Ready-to-wrap sets."
+        }
+      ]
+    },
+    {
+      "type": "productGrid",
+      "id": "featured",
+      "title": "Featured picks",
+      "productSlugs": [
+        "orbit-spinner",
+        "glow-desk-lamp",
+        "pocket-microscope",
+        "gear-puzzle"
+      ],
+      "emptyMessage": "New products are on their way."
+    },
+    {
+      "type": "trustBadges",
+      "items": [
+        {
+          "label": "Duties included",
+          "detail": "No surprise bills at the door."
+        },
+        {
+          "label": "Samples first",
+          "detail": "We test before we list."
+        },
+        {
+          "label": "Clear delivery windows",
+          "detail": "Know when it arrives."
+        }
+      ]
+    },
+    {
+      "type": "story",
+      "title": "Why Sunny Demo Co.?",
+      "body": "This is a made-up brand used to show the storefront. It stands in for any brand that is added as data, with its own colors, fonts, copy and policies."
+    },
+    {
+      "type": "newsletter",
+      "title": "Hear about new arrivals",
+      "body": "Sign-up opens when the store launches.",
+      "buttonLabel": "Join"
+    }
+  ],
+  "footerNote": "Sunny Demo Co. is a fictional brand for demonstration.",
+  "policies": {
+    "terms": {
+      "title": "Terms of sale",
+      "markdown": "# Terms of sale\n\nThese terms apply to every order placed with Sunny Demo Co.. By placing an order you agree to them.\n\n## Who we sell to\n\n- We sell to addresses in the United States.\n- You must be 18 or older, or have a parent or guardian's permission, to place an order.\n\n## Prices and payment\n\n- Prices are in US dollars and are calculated on our server at checkout. The total you see before paying is the total you pay.\n- Prices include import duties, so there is nothing to pay when the parcel arrives. Shipping is shown before you pay.\n- Payment is taken by Stripe on its own hosted page. We never see or store your card details.\n\n## Your order\n\n- An order is accepted when we send the confirmation email. If an item cannot be supplied we tell you and refund it in full.\n- Product pages show the age grade, battery and small-part information we hold for each item. Please read it before you buy, and keep small parts away from young children.\n\n## If something goes wrong\n\n- Delivery, returns and refunds are covered on the shipping and returns pages, which are part of these terms.\n- Questions about an order: hello@sunny-demo.example.test.\n"
+    },
+    "privacy": {
+      "title": "Privacy",
+      "markdown": "# Privacy\n\nThis page explains what Sunny Demo Co. collects when you shop, why, and how long we keep it.\n\n## What we collect\n\n- **Order details:** your name, email address and delivery address, and what you bought. We need them to take payment, ship the order and keep you informed.\n- **Messages and problem reports:** what you write to us through the contact form or the order status page, and any photo you attach.\n- **Payment:** handled by Stripe. We receive the fact that you paid and the amount, never your card number.\n- **Spam protection:** the contact form uses Cloudflare Turnstile, which checks that a visitor is a person.\n\n## What we do not do\n\n- We do not run advertising or analytics trackers on this site. If that changes, we will ask for your consent first and this page will say so.\n- We do not sell your personal data.\n\n## Who sees it\n\n- Stripe, to take payment.\n- Our suppliers and carriers, who receive your name, delivery address and, for the carrier, a phone number or email only when they require it to deliver.\n- Our email provider, which sends our messages to you.\n\n## How long we keep it\n\n- Contact messages: 90 days.\n- Problem reports and their photos: 180 days after we settle them.\n- Details copied into a finished support task: 180 days after it is done.\n- Your name, email and delivery address on an order: 730 days after you order. We keep the order's items and totals for our accounts.\n\n## Your choices\n\n- Ask us for a copy of your data, or to delete it sooner, at hello@sunny-demo.example.test. We may keep what the law requires us to keep.\n"
+    },
+    "shipping": {
+      "title": "Shipping",
+      "markdown": "# Shipping\n\nOrders ship from our suppliers to addresses in the United States. Import duties are included in the price.\n\n## Delivery windows\n\nThe window counts calendar days from the day you order, and includes preparing the parcel and transit:\n\n- **Tracked, duties paid:** 9 to 19 days\n- **Express, duties paid:** 6 to 12 days\n\nEach product page shows the window for that product. Windows are estimates, not guarantees, except for the ship-by date below.\n\n## Tracking\n\n- You get a shipping email with tracking as soon as the parcel is handed to the carrier.\n- You can also look up your order at any time with your order number and email address.\n\n## If we are late\n\n- If we cannot ship by the date we promised, we email you before that date with a new date and a link to cancel for a full refund.\n- If you do nothing, the order stays open for the new date. If the new date is more than 30 days away, or we miss it too, we ask you to confirm you still want to wait. If you do not, we cancel and refund the order.\n"
+    },
+    "returns": {
+      "title": "Returns",
+      "markdown": "# Returns\n\nIf something is not right, tell us. We would rather fix it than argue about it.\n\n## Problems with an order\n\n- Use \"Something wrong with this order?\" on the order status page once your order has shipped, or write to hello@sunny-demo.example.test. A photo helps.\n- We will offer a refund, a partial refund or a replacement. For lower-priced items we do not ask you to post anything back.\n\n## Cancelling\n\n- You can cancel for a full refund until the order ships. Write to hello@sunny-demo.example.test with your order number.\n- If an order is late, the email we send includes a one-click cancel link.\n\n## Refunds\n\n- Refunds go back to the original payment method. Stripe and your bank decide how long they take to show, usually 5 to 10 business days.\n\n## Safety\n\n- If a product is recalled or you think it is unsafe, stop using it and write to us straight away.\n"
+    },
+    "contact": {
+      "title": "Contact",
+      "markdown": "# Contact\n\nQuestions about an order or a product? Write to hello@sunny-demo.example.test or use the form below. Please include your order number if you have one.\n\n- We reply within **2 business days**.\n- To check where your order is, use the order status page. It is quicker.\n"
+    }
+  },
+  "checkout": {
+    "displayName": "Sunny Demo Co.",
+    "primaryColor": "#b4380a",
+    "buttonColor": "#b4380a",
+    "fontFamily": "default",
+    "borderStyle": "pill"
+  },
+  "statementDescriptorSuffix": "SUNNYDEMO",
+  "markets": [
+    "US"
+  ],
+  "social": {
+    "instagram": "https://www.instagram.com/sunny-demo.example"
+  }
+}

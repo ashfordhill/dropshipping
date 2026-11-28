@@ -1,0 +1,18 @@
+[
+  {
+    "id": "tracked-ddp",
+    "name": "Tracked, duties paid",
+    "handlingDaysMin": 2,
+    "handlingDaysMax": 4,
+    "transitDaysMin": 7,
+    "transitDaysMax": 15
+  },
+  {
+    "id": "express-ddp",
+    "name": "Express, duties paid",
+    "handlingDaysMin": 1,
+    "handlingDaysMax": 3,
+    "transitDaysMin": 5,
+    "transitDaysMax": 9
+  }
+]

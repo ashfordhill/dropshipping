@@ -1,0 +1,583 @@
+[
+  {
+    "slug": "orbit-spinner",
+    "title": "Orbit spinner",
+    "description": "A weighted metal ring that spins on a smooth central bearing. Quiet, balanced and easy to flick between tasks. Made-up demo product.",
+    "status": "live",
+    "shippingProfile": "tracked-ddp",
+    "variantLabel": "Finish",
+    "collections": [
+      "desk-toys",
+      "desk-accessories"
+    ],
+    "brands": [
+      "demo",
+      "demo-alt"
+    ],
+    "variants": [
+      {
+        "sku": "ORB-1",
+        "title": "Silver",
+        "priceCents": 1499,
+        "currency": "USD"
+      },
+      {
+        "sku": "ORB-2",
+        "title": "Blue",
+        "priceCents": 1499,
+        "currency": "USD"
+      },
+      {
+        "sku": "ORB-3",
+        "title": "Copper",
+        "priceCents": 1699,
+        "currency": "USD"
+      }
+    ],
+    "images": [
+      {
+        "file": "orbit-spinner-1.png",
+        "alt": "Orbit spinner, front view"
+      },
+      {
+        "file": "orbit-spinner-2.png",
+        "alt": "Orbit spinner, side view"
+      }
+    ],
+    "compliance": {
+      "ageGradeMin": 14,
+      "batteries": "none",
+      "magnets": false,
+      "smallParts": false,
+      "containsPlantMaterial": false,
+      "cpscRegulated": false,
+      "cpcFile": null,
+      "hsCode": "9503.00",
+      "countryOfOrigin": "CN"
+    }
+  },
+  {
+    "slug": "magnetic-sculpture-set",
+    "title": "Magnetic sculpture set",
+    "description": "Forty small steel spheres and a tray for building shapes that hold themselves together. Contains strong magnets and small parts, so it is sold for ages 14 and up. Made-up demo product.",
+    "status": "live",
+    "shippingProfile": "tracked-ddp",
+    "variantLabel": "Option",
+    "collections": [
+      "desk-toys"
+    ],
+    "brands": [
+      "demo"
+    ],
+    "variants": [
+      {
+        "sku": "MAG-1",
+        "title": "Standard",
+        "priceCents": 2499,
+        "currency": "USD"
+      }
+    ],
+    "images": [
+      {
+        "file": "magnetic-sculpture-set-1.png",
+        "alt": "Magnetic sculpture set, assembled"
+      }
+    ],
+    "compliance": {
+      "ageGradeMin": 14,
+      "batteries": "none",
+      "magnets": true,
+      "smallParts": true,
+      "containsPlantMaterial": false,
+      "cpscRegulated": false,
+      "cpcFile": null,
+      "hsCode": "9503.00",
+      "countryOfOrigin": "CN"
+    }
+  },
+  {
+    "slug": "gear-puzzle",
+    "title": "Gear puzzle",
+    "description": "Interlocking wooden-look gears you arrange so the whole train turns. Comes in two sizes. Made-up demo product.",
+    "status": "live",
+    "shippingProfile": "tracked-ddp",
+    "variantLabel": "Size",
+    "collections": [
+      "desk-toys",
+      "gift-bundles"
+    ],
+    "brands": [
+      "demo",
+      "demo-alt"
+    ],
+    "variants": [
+      {
+        "sku": "GEA-1",
+        "title": "Small",
+        "priceCents": 1999,
+        "currency": "USD"
+      },
+      {
+        "sku": "GEA-2",
+        "title": "Large",
+        "priceCents": 2999,
+        "currency": "USD"
+      }
+    ],
+    "images": [
+      {
+        "file": "gear-puzzle-1.png",
+        "alt": "Gear puzzle, small size"
+      },
+      {
+        "file": "gear-puzzle-2.png",
+        "alt": "Gear puzzle, large size"
+      }
+    ],
+    "compliance": {
+      "ageGradeMin": 14,
+      "batteries": "none",
+      "magnets": false,
+      "smallParts": true,
+      "containsPlantMaterial": false,
+      "cpscRegulated": false,
+      "cpcFile": null,
+      "hsCode": "9503.00",
+      "countryOfOrigin": "CN"
+    }
+  },
+  {
+    "slug": "crystal-growing-kit",
+    "title": "Crystal growing kit",
+    "description": "Everything for growing display crystals on your desk: salts, a stand and a simple guide. Needs adult supervision and is sold for ages 14 and up. Made-up demo product.",
+    "status": "live",
+    "shippingProfile": "tracked-ddp",
+    "variantLabel": "Option",
+    "collections": [
+      "science-kits",
+      "science-gadgets"
+    ],
+    "brands": [
+      "demo",
+      "demo-alt"
+    ],
+    "variants": [
+      {
+        "sku": "CRY-1",
+        "title": "Standard",
+        "priceCents": 2799,
+        "currency": "USD"
+      }
+    ],
+    "images": [
+      {
+        "file": "crystal-growing-kit-1.png",
+        "alt": "Crystal growing kit contents"
+      }
+    ],
+    "compliance": {
+      "ageGradeMin": 14,
+      "batteries": "none",
+      "magnets": false,
+      "smallParts": true,
+      "containsPlantMaterial": false,
+      "cpscRegulated": false,
+      "cpcFile": null,
+      "hsCode": "9503.00",
+      "countryOfOrigin": "CN"
+    }
+  },
+  {
+    "slug": "circuit-builder-kit",
+    "title": "Circuit builder kit",
+    "description": "Snap-together parts for building lights, buzzers and simple switches. Needs two AA batteries, not included. Made-up demo product.",
+    "status": "live",
+    "shippingProfile": "tracked-ddp",
+    "variantLabel": "Set",
+    "collections": [
+      "science-kits"
+    ],
+    "brands": [
+      "demo"
+    ],
+    "variants": [
+      {
+        "sku": "CIR-1",
+        "title": "Basic",
+        "priceCents": 3499,
+        "currency": "USD"
+      },
+      {
+        "sku": "CIR-2",
+        "title": "Deluxe",
+        "priceCents": 4999,
+        "currency": "USD"
+      }
+    ],
+    "images": [
+      {
+        "file": "circuit-builder-kit-1.png",
+        "alt": "Circuit builder kit, basic set"
+      },
+      {
+        "file": "circuit-builder-kit-2.png",
+        "alt": "Circuit builder kit, deluxe set"
+      }
+    ],
+    "compliance": {
+      "ageGradeMin": 14,
+      "batteries": "required",
+      "magnets": false,
+      "smallParts": true,
+      "containsPlantMaterial": false,
+      "cpscRegulated": true,
+      "cpcFile": null,
+      "hsCode": "9023.00",
+      "countryOfOrigin": "CN"
+    }
+  },
+  {
+    "slug": "pocket-microscope",
+    "title": "Pocket microscope",
+    "description": "A 60x handheld microscope with a built-in light. Great for coins, leaves and fabrics. Batteries included. Made-up demo product.",
+    "status": "live",
+    "shippingProfile": "tracked-ddp",
+    "variantLabel": "Option",
+    "collections": [
+      "science-gadgets",
+      "science-kits"
+    ],
+    "brands": [
+      "demo",
+      "demo-alt"
+    ],
+    "variants": [
+      {
+        "sku": "MIC-1",
+        "title": "Standard",
+        "priceCents": 2299,
+        "currency": "USD"
+      }
+    ],
+    "images": [
+      {
+        "file": "pocket-microscope-1.png",
+        "alt": "Pocket microscope, front view"
+      },
+      {
+        "file": "pocket-microscope-2.png",
+        "alt": "Pocket microscope, in use"
+      }
+    ],
+    "compliance": {
+      "ageGradeMin": 14,
+      "batteries": "included",
+      "magnets": false,
+      "smallParts": false,
+      "containsPlantMaterial": false,
+      "cpscRegulated": true,
+      "cpcFile": null,
+      "hsCode": "9011.80",
+      "countryOfOrigin": "CN"
+    }
+  },
+  {
+    "slug": "glow-desk-lamp",
+    "title": "Glow desk lamp",
+    "description": "A slim rechargeable lamp with three brightness levels and a soft, even light. Comes with a USB charging cable. Made-up demo product.",
+    "status": "live",
+    "shippingProfile": "tracked-ddp",
+    "variantLabel": "Light",
+    "collections": [
+      "light-and-glow",
+      "lighting",
+      "desk-accessories"
+    ],
+    "brands": [
+      "demo",
+      "demo-alt"
+    ],
+    "variants": [
+      {
+        "sku": "GLO-1",
+        "title": "Warm white",
+        "priceCents": 3999,
+        "currency": "USD"
+      },
+      {
+        "sku": "GLO-2",
+        "title": "Cool white",
+        "priceCents": 3999,
+        "currency": "USD"
+      }
+    ],
+    "images": [
+      {
+        "file": "glow-desk-lamp-1.png",
+        "alt": "Glow desk lamp, switched on"
+      },
+      {
+        "file": "glow-desk-lamp-2.png",
+        "alt": "Glow desk lamp, folded"
+      }
+    ],
+    "compliance": {
+      "ageGradeMin": 14,
+      "batteries": "included",
+      "magnets": false,
+      "smallParts": false,
+      "containsPlantMaterial": false,
+      "cpscRegulated": true,
+      "cpcFile": null,
+      "hsCode": "9405.21",
+      "countryOfOrigin": "CN"
+    }
+  },
+  {
+    "slug": "aurora-night-light",
+    "title": "Aurora night light",
+    "description": "A small night light that projects slow, shifting colors on a wall or ceiling. Ships with a USB cable and a fast delivery profile. Made-up demo product.",
+    "status": "live",
+    "shippingProfile": "express-ddp",
+    "variantLabel": "Option",
+    "collections": [
+      "light-and-glow",
+      "lighting"
+    ],
+    "brands": [
+      "demo",
+      "demo-alt"
+    ],
+    "variants": [
+      {
+        "sku": "AUR-1",
+        "title": "Standard",
+        "priceCents": 1899,
+        "currency": "USD"
+      }
+    ],
+    "images": [
+      {
+        "file": "aurora-night-light-1.png",
+        "alt": "Aurora night light, glowing"
+      }
+    ],
+    "compliance": {
+      "ageGradeMin": 14,
+      "batteries": "included",
+      "magnets": false,
+      "smallParts": false,
+      "containsPlantMaterial": false,
+      "cpscRegulated": false,
+      "cpcFile": null,
+      "hsCode": "9405.42",
+      "countryOfOrigin": "CN"
+    }
+  },
+  {
+    "slug": "cable-organizer-tray",
+    "title": "Cable organizer tray",
+    "description": "A low tray with soft slots that keeps charging cables in place on a desk. Made-up demo product.",
+    "status": "live",
+    "shippingProfile": "tracked-ddp",
+    "variantLabel": "Color",
+    "collections": [
+      "desk-accessories"
+    ],
+    "brands": [
+      "demo-alt"
+    ],
+    "variants": [
+      {
+        "sku": "CAB-1",
+        "title": "Charcoal",
+        "priceCents": 1699,
+        "currency": "USD"
+      },
+      {
+        "sku": "CAB-2",
+        "title": "Sand",
+        "priceCents": 1699,
+        "currency": "USD"
+      }
+    ],
+    "images": [
+      {
+        "file": "cable-organizer-tray-1.png",
+        "alt": "Cable organizer tray, top view"
+      }
+    ],
+    "compliance": {
+      "ageGradeMin": 14,
+      "batteries": "none",
+      "magnets": false,
+      "smallParts": false,
+      "containsPlantMaterial": false,
+      "cpscRegulated": false,
+      "cpcFile": null,
+      "hsCode": "3926.90",
+      "countryOfOrigin": "CN"
+    }
+  },
+  {
+    "slug": "walnut-pen-stand",
+    "title": "Walnut-look pen stand",
+    "description": "A weighted pen stand with a felt base and room for a dozen pens. Made-up demo product.",
+    "status": "live",
+    "shippingProfile": "tracked-ddp",
+    "variantLabel": "Option",
+    "collections": [
+      "desk-accessories"
+    ],
+    "brands": [
+      "demo-alt"
+    ],
+    "variants": [
+      {
+        "sku": "PEN-1",
+        "title": "Standard",
+        "priceCents": 2199,
+        "currency": "USD"
+      }
+    ],
+    "images": [
+      {
+        "file": "walnut-pen-stand-1.png",
+        "alt": "Pen stand, front view"
+      },
+      {
+        "file": "walnut-pen-stand-2.png",
+        "alt": "Pen stand, with pens"
+      }
+    ],
+    "compliance": {
+      "ageGradeMin": 14,
+      "batteries": "none",
+      "magnets": false,
+      "smallParts": false,
+      "containsPlantMaterial": false,
+      "cpscRegulated": false,
+      "cpcFile": null,
+      "hsCode": "4420.90",
+      "countryOfOrigin": "CN"
+    }
+  },
+  {
+    "slug": "desk-science-bundle",
+    "title": "Desk science bundle",
+    "description": "A ready-to-wrap set with a pocket microscope and a crystal growing kit, packed together. Made-up demo product.",
+    "status": "live",
+    "shippingProfile": "tracked-ddp",
+    "variantLabel": "Option",
+    "collections": [
+      "gift-bundles",
+      "science-kits"
+    ],
+    "brands": [
+      "demo"
+    ],
+    "variants": [
+      {
+        "sku": "BUN-1",
+        "title": "Standard",
+        "priceCents": 5999,
+        "currency": "USD"
+      }
+    ],
+    "images": [
+      {
+        "file": "desk-science-bundle-1.png",
+        "alt": "Desk science bundle, gift box"
+      }
+    ],
+    "compliance": {
+      "ageGradeMin": 14,
+      "batteries": "included",
+      "magnets": false,
+      "smallParts": true,
+      "containsPlantMaterial": false,
+      "cpscRegulated": true,
+      "cpcFile": null,
+      "hsCode": "9023.00",
+      "countryOfOrigin": "CN"
+    }
+  },
+  {
+    "slug": "bubble-lab-junior",
+    "title": "Bubble lab junior",
+    "description": "A draft idea for a children's bubble kit. It is for ages 8 and up and has no CPC on file, so it cannot be published. Made-up demo product.",
+    "status": "draft",
+    "shippingProfile": "tracked-ddp",
+    "variantLabel": "Option",
+    "collections": [
+      "science-kits"
+    ],
+    "brands": [
+      "demo"
+    ],
+    "variants": [
+      {
+        "sku": "BUB-1",
+        "title": "Standard",
+        "priceCents": 1599,
+        "currency": "USD"
+      }
+    ],
+    "images": [
+      {
+        "file": "bubble-lab-junior-1.png",
+        "alt": "Bubble lab junior, concept"
+      }
+    ],
+    "compliance": {
+      "ageGradeMin": 8,
+      "batteries": "none",
+      "magnets": false,
+      "smallParts": false,
+      "containsPlantMaterial": false,
+      "cpscRegulated": false,
+      "cpcFile": null,
+      "hsCode": "9503.00",
+      "countryOfOrigin": "CN"
+    }
+  },
+  {
+    "slug": "orbit-spinner-v1",
+    "title": "Orbit spinner (first edition)",
+    "description": "The first edition of the orbit spinner, no longer sold. Made-up demo product.",
+    "status": "retired",
+    "shippingProfile": "tracked-ddp",
+    "variantLabel": "Option",
+    "collections": [
+      "desk-toys"
+    ],
+    "brands": [
+      "demo"
+    ],
+    "variants": [
+      {
+        "sku": "OLD-1",
+        "title": "Silver",
+        "priceCents": 1299,
+        "currency": "USD"
+      }
+    ],
+    "images": [
+      {
+        "file": "orbit-spinner-v1-1.png",
+        "alt": "First-edition orbit spinner"
+      }
+    ],
+    "compliance": {
+      "ageGradeMin": 14,
+      "batteries": "none",
+      "magnets": false,
+      "smallParts": false,
+      "containsPlantMaterial": false,
+      "cpscRegulated": false,
+      "cpcFile": null,
+      "hsCode": "9503.00",
+      "countryOfOrigin": "CN"
+    }
+  }
+]
