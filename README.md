@@ -6,7 +6,7 @@ Have a non-SWE friend who wants to trial doing something like the above diagram,
 
 Besides having a website for listing products and placing orders, it would be ideal to have the UI support different skins so that multiple "brands" could be created pretty easily, since consumer interests are sensitive to change with trends.
 
-The proposed homepage is a shelf of objects shoppers can pick up and try. [Storefront UI plan](.docs/STOREFRONT_UI.md)
+The local design preview has two sculpted room keys, a browsable catalog, and a separate photo gallery for each product. Run `npm run dev:shop` and open [the preview](http://127.0.0.1:5174/). The catalog and its supplier photography are local to the checkout. [Storefront UI plan](.docs/STOREFRONT_UI.md)
 
 ## Run the demo storefront
 
