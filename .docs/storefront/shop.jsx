@@ -1,22 +1,17 @@
-import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createRoot } from "react-dom/client";
-import { HashRouter, Link, matchPath, useLocation, useNavigate } from "react-router";
+import { HashRouter, Link, matchPath, useLocation, useNavigate, useNavigationType } from "react-router";
 import { Dialog } from "./dialog";
 import { Gallery } from "./gallery";
 import { Icon } from "./icons";
-import deskArt from "./assets/desk.webp";
-import bathArt from "./assets/bathroom.webp";
-import sun from "./assets/sun.svg";
+import { RoomMap, floorPlan } from "./room-map";
+import { rooms, roomPath, shelfTitle } from "./rooms";
 import "./shop.css";
+import "./floor-plan.css";
 
-const rooms = {
-  desk: { name: "Desk", art: deskArt },
-  bathroom: { name: "Bathroom", art: bathArt },
-};
 const bagKey = "sunny:shop-bag";
 const formatUSD = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 0, maximumFractionDigits: 2 });
 const price = cents => formatUSD.format(cents / 100);
-const roomPath = (id, query = "") => "/room/" + id + (query ? "?" + new URLSearchParams({ q: query }) : "");
 const smallScreen = window.matchMedia("(max-width: 560px)");
 function onScreenChange(notify) {
   smallScreen.addEventListener("change", notify);
@@ -26,43 +21,21 @@ function onScreenChange(notify) {
 function Header({ query, onSearch, count, onBag }) {
   const input = useRef(null);
   return <header className="topbar">
-    <Link className="brand" to={roomPath("desk")} aria-label="Sunny Demo Co., shop home">
-      <img src={sun} alt="" width="54" height="54"/>
-      <span className="wordmark">Sunny</span><span className="brand-suffix">Demo<br/>Co.</span>
+    <Link className="brand" to={roomPath()} title="Sunny Demo Co. home">
+      <span className="wordmark">Sunny</span>{" "}<span className="brand-suffix">Demo <br/>Co.</span>
     </Link>
     <div className="toolbar">
-      <span className="grip" aria-hidden="true"/>
       <form role="search" className="search" onSubmit={event => { event.preventDefault(); input.current.blur(); }}>
         <Icon name="search"/>
         <input type="search" ref={input} aria-label="Search all products" placeholder="Search the shop" maxLength="90"
           value={query} onChange={event => onSearch(event.target.value)}/>
         {query && <button type="button" aria-label="Clear search" onClick={() => { onSearch(""); input.current.focus(); }}><Icon name="close"/></button>}
       </form>
-      <button className="bag-key" type="button" onClick={onBag} aria-haspopup="dialog" aria-label={"Open bag, " + count + (count === 1 ? " item" : " items")}>
-        <Icon name="bag"/><span className="bag-label">Bag</span><span className="bag-count">{count}</span>
+      <button className="bag-key" type="button" onClick={onBag} aria-haspopup="dialog" aria-label={"Bag " + count + (count === 1 ? " item" : " items")}>
+        <Icon name="bag"/><span className="bag-label">Bag</span>{" "}<span className="bag-count">{count}</span>
       </button>
     </div>
   </header>;
-}
-
-function RoomMenu({ active, products }) {
-  return <nav className="directory" aria-label="Shop by room">
-    <div className="directory-heading"><Icon name="rooms"/><h2>Shop by room</h2><span className="vents" aria-hidden="true"/></div>
-    <div className="room-keys">
-      {Object.entries(rooms).map(([id, room]) => {
-        const current = id === active;
-        const count = products.filter(p => p.room === id).length;
-        return <Link key={id} to={roomPath(id)} className={"room-key " + id} aria-current={current ? "true" : undefined} aria-label={room.name + ", " + count + " products"}>
-          <span className="key-face">
-            <span className="key-art"><img src={room.art} alt="" draggable="false"/></span>
-            <span className="key-bezel"><span className="key-name">{room.name}</span>
-              <span className="key-lamp"><Icon name={current ? "check" : "arrow"}/></span>
-            </span>
-          </span>
-        </Link>;
-      })}
-    </div>
-  </nav>;
 }
 
 function LayoutSwitch({ view, setView }) {
@@ -74,24 +47,29 @@ function LayoutSwitch({ view, setView }) {
 
 function Browse({ room, query, products, layout, setLayout, add, pending, failed, retry, clear }) {
   const term = query.trim().toLocaleLowerCase();
+  const words = term.replaceAll("&", " and ").trim().split(/\s+/);
   const matches = products.filter(product => {
-    if (!term) return product.room === room;
-    const text = [product.name, product.kind, product.room, product.terms].join(" ").toLocaleLowerCase();
-    return term.split(/\s+/).every(word => text.includes(word));
+    if (!term) return room === "all" || product.room === room;
+    const text = [product.name, product.kind, rooms[product.room]?.name, product.terms].join(" ").toLocaleLowerCase().replaceAll("&", " and ");
+    return words.every(word => text.includes(word));
   });
   return <section className="browse">
     <div className="shelf-heading">
-      <div><h1 tabIndex="-1" data-view-title>{term ? "Search results" : rooms[room].name + " shelf"}<i>.</i></h1>
+      <div><h1 tabIndex="-1" data-view-title>{term ? "Search results" : shelfTitle(room)}<i>.</i></h1>
         {!pending && !failed && <p className="shelf-count">{matches.length} {matches.length === 1 ? "product" : "products"}{term && <> for “{query.trim()}”</>}</p>}
       </div>
       <LayoutSwitch view={layout} setView={setLayout}/>
     </div>
-    {matches.length ? <ul className={"product-list " + layout} data-count={matches.length} aria-label={term ? "Search results" : rooms[room].name + " products"}>
+    {matches.length ? <ul className={"product-list " + layout} data-shelf={room} aria-label={term ? "Search results" : shelfTitle(room)}>
       {matches.map(p => {
-        const suffix = term ? "?" + new URLSearchParams({ from: room, q: query }) : "";
+        const from = new URLSearchParams();
+        if (term || room === "all") from.set("from", room);
+        if (term) from.set("q", query);
+        const suffix = from.size ? "?" + from : "";
+        const photo = p.views[0];
         return <li key={p.id} className="product-tile" data-tone={p.tone}>
-          <Link className="tile-link" to={"/item/" + p.id + suffix} state={{ back: roomPath(room, query) }} aria-label={"View " + p.name + ", " + price(p.price)}>
-            <span className="tile-photo" data-scene={Boolean(p.scene)}><img src={p.views[0].src} alt={p.views[0].alt}/></span>
+          <Link id={"tile-" + p.id} className="tile-link" to={"/item/" + p.id + suffix} state={{ back: roomPath(room, query) }} aria-label={"View " + p.name + ", " + price(p.price)}>
+            <span className="tile-photo" data-scene={Boolean(p.scene)}><img src={p.thumbnail || photo.src} alt={photo.alt} loading="lazy" decoding="async"/></span>
             <span className="tile-copy"><span className="tile-name">{p.name}</span><span className="tile-price">{price(p.price)}</span></span>
           </Link>
           <button className="mini-add" type="button" aria-label={"Add " + p.name + " to bag"} title={"Add " + p.name + " to bag"} onClick={() => add(p)}><Icon name="plus"/></button>
@@ -185,7 +163,7 @@ async function sharePhoto(source, title, onNotice) {
 }
 
 function Footer({ product, room, notice }) {
-  const title = product?.name || rooms[room].name + " shelf";
+  const title = product?.name || shelfTitle(room);
   const message = title + " · Sunny Demo Co.";
   const local = /^(?:.*\.)?localhost$|^127\.|^\[::1\]$/.test(window.location.hostname);
   const share = new URLSearchParams({ text: message });
@@ -195,7 +173,7 @@ function Footer({ product, room, notice }) {
     <span className="price-note"><i aria-hidden="true"/>Demo prices · USD</span><span className="footer-rule" aria-hidden="true"/>
     <div className="socials"><span>Share</span>
       <button type="button" title="Share a photo for Instagram" aria-label="Share a photo for Instagram"
-        onClick={() => sharePhoto(product?.views[0].src || rooms[room].art, title, notice)}><Icon name="instagram"/></button>
+        onClick={() => sharePhoto(product?.views[0].src || floorPlan, title, notice)}><Icon name="instagram"/></button>
       <a href={"https://twitter.com/intent/tweet?" + share} target="_blank" rel="noreferrer" title="Share on X" aria-label="Share on X"><Icon name="x"/></a>
       <a href={"mailto:?" + mail.toString().replaceAll("+", "%20")} title="Share by email" aria-label="Share by email"><Icon name="email"/></a>
     </div>
@@ -216,6 +194,9 @@ function Shop() {
   const compact = useSyncExternalStore(onScreenChange, () => smallScreen.matches);
   const location = useLocation();
   const navigate = useNavigate();
+  const navigationType = useNavigationType();
+  const stock = useRef(null);
+  const scrollPositions = useRef(new Map());
   const products = catalog || [];
   const params = new URLSearchParams(location.search);
   const query = params.get("q") || "";
@@ -223,8 +204,10 @@ function Shop() {
   const product = products.find(p => p.id === itemID);
   const routeRoom = matchPath("/room/:room", location.pathname)?.params.room;
   const origin = params.get("from");
-  const room = Object.hasOwn(rooms, routeRoom) ? routeRoom : Object.hasOwn(rooms, origin) ? origin : product?.room || "desk";
-  const layout = ["grid", "list"].includes(preferredLayout) ? preferredLayout : compact || room === "bathroom" ? "list" : "grid";
+  let room = Object.hasOwn(rooms, routeRoom) ? routeRoom : "all";
+  if (itemID) room = origin === "all" || Object.hasOwn(rooms, origin) ? origin : product?.room || "all";
+  const defaultLayout = room === "all" && !compact ? "grid" : "list";
+  const layout = ["grid", "list"].includes(preferredLayout) ? preferredLayout : defaultLayout;
   const back = roomPath(room, query);
   const previousView = useRef(location.pathname);
 
@@ -248,14 +231,30 @@ function Shop() {
     return () => window.removeEventListener("storage", restore);
   }, [catalog]);
   useEffect(() => {
-    const title = product?.name || (query.trim() ? "Search results" : rooms[room].name + " shelf");
+    const title = product?.name || (query.trim() ? "Search results" : shelfTitle(room));
     document.title = title + " · Sunny Demo Co.";
-    if (previousView.current !== location.pathname && document.activeElement?.type !== "search") {
-      document.querySelector("[data-view-title]")?.focus({ preventScroll: true });
-      window.scrollTo({ top: 0, behavior: "instant" });
+  }, [product, query, room]);
+  useLayoutEffect(() => {
+    const pane = stock.current;
+    const positions = scrollPositions.current;
+    const pathChanged = previousView.current !== location.pathname;
+    if (pathChanged && document.activeElement?.type !== "search") {
+      const previousItem = matchPath("/item/:id", previousView.current)?.params.id;
+      const returnLink = navigationType === "POP" && previousItem ? document.getElementById("tile-" + previousItem) : null;
+      (returnLink || pane.querySelector("[data-view-title]"))?.focus({ preventScroll: true });
     }
+    const saved = navigationType === "POP" ? positions.get(location.key) : null;
+    pane.scrollTop = saved?.pane || 0;
+    window.scrollTo({ top: saved?.page || 0, behavior: "instant" });
     previousView.current = location.pathname;
-  }, [product, query, room, location.pathname]);
+    const rememberPosition = () => positions.set(location.key, { pane: pane.scrollTop, page: window.scrollY });
+    pane.addEventListener("scroll", rememberPosition, { passive: true });
+    window.addEventListener("scroll", rememberPosition, { passive: true });
+    return () => {
+      pane.removeEventListener("scroll", rememberPosition);
+      window.removeEventListener("scroll", rememberPosition);
+    };
+  }, [location.key, location.pathname, navigationType]);
   useEffect(() => () => clearTimeout(noticeTimer.current), []);
 
   function announce(text) {
@@ -292,9 +291,9 @@ function Shop() {
     <a className="skip" href="#stock" onClick={event => { event.preventDefault(); document.getElementById("stock").focus(); }}>Skip to products</a>
     <Header query={query} onSearch={onSearch} count={count} onBag={() => openBag(true)}/>
     <div className="shop-body">
-      <RoomMenu active={product?.room || (query.trim() ? null : room)} products={products}/>
-      <main id="stock" className="stock" tabIndex="-1">
-        {product ? <Detail key={product.id} product={product} back={back} backLabel={query ? "Back to results" : "Back to " + rooms[room].name} goBack={goBack} add={p => updateBag(p, 1)}/> :
+      <RoomMap active={product?.room || (query.trim() ? null : room)} products={products}/>
+      <main ref={stock} id="stock" className="stock" tabIndex="-1">
+        {product ? <Detail key={product.id} product={product} back={back} backLabel={query ? "Back to results" : room === "all" ? "Back to all products" : "Back to " + rooms[room].name} goBack={goBack} add={p => updateBag(p, 1)}/> :
           itemID && catalog ? <section className="empty-shelf"><h1 tabIndex="-1" data-view-title>Item unavailable</h1><Link className="back-link" to={back}>Back to the shelf <Icon name="arrow"/></Link></section> :
           <Browse room={room} query={query} products={products} layout={layout} setLayout={changeLayout} add={p => updateBag(p, 1)} pending={!catalog && !failed}
             failed={failed} retry={() => retry(n => n + 1)} clear={() => onSearch("")}/>}
