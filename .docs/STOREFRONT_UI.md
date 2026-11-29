@@ -4,7 +4,7 @@ Run `npm run dev:shop` with Node.js 24. The shop opens on All products. The earl
 
 ## Shop by room
 
-The illustrated menu occupies about a third of a desktop screen. Click the furniture or its sign to visit a shelf. Hovering a room lights its footprint, and its sign stays yellow while browsing that department. On a phone the map has a text key with product counts. Choosing a department folds it away to give the list more space. “Shop by room” opens it again.
+The illustrated menu occupies about a third of a desktop screen. Click the furniture or its sign to visit a shelf. Hovering a room lights its footprint, and its sign stays yellow while browsing that department. On a phone the map has a text key with product counts. Choosing a department folds the map away to give its photos more space. Direct department links open with the map folded. “Shop by room” opens it again.
 
 | On the map | Department |
 | --- | --- |
@@ -18,11 +18,13 @@ The built-in ImageGen tool extended the original two-room illustration. Both pie
 
 ## Browsing and inspecting
 
-All products brings the five departments together in a compact tile grid on desktop and in rows on phones. Every room opens as a list with a photo, name, USD price and a small add button. Rows keep their natural height even on a short shelf. The list and grid buttons remember a shopper’s choice across visits. Search covers names, departments and product terms across the whole shop.
+All products and each department open with a photo gallery. A mint tab names the department on a light panel. The gallery fits three square photographs across a wide screen and two across a phone or narrow desktop pane. A green add button overlaps the lower-right corner of each photograph. The name and USD price sit underneath. The Plants shelf shows the full two-row desktop layout. [Open the Plants gallery](http://127.0.0.1:5174/#/room/plants?view=grid)
+
+The two controls at the top right switch between the gallery and compact rows. The shop remembers the shopper’s choice. A shared shelf link can open a specific view. Search covers names, departments and product terms across the whole shop.
 
 Each product opens at its own URL. The main photograph shows the full frame. Picture thumbnails select the other views and support the arrow keys. Selecting the main photo opens a larger viewer with a magnifier. Back returns to the originating shelf or search and restores the shopper’s place.
 
-The local preview has 18 products and 56 gallery photos, with three or four distinct photographs for every product. Desk, Bathroom and Kitchen each have four products. Plants and Games & Toys each have three.
+The local preview has 21 products and 66 gallery photos, with three or four distinct photographs for every product. Plants has six products. Desk, Bathroom and Kitchen each have four, and Games & Toys has three.
 
 ## Bag and footer
 
@@ -32,4 +34,4 @@ The slim footer has a price note and three share icons. Instagram uses the devic
 
 ## Local catalog
 
-The interface and shop illustrations live under `.docs/storefront/`. The preview reads the shopper-facing catalog and images from `.docs/ui-plan.local/shop-public/`. Each entry in `catalog.json` has an ID, a room key, a name, a product type (`kind`), a price in cents, a description, search terms, specifications and a `views` array of photo URLs, labels and alt text. The optional `thumbnail` URL supplies a smaller browse image. Entries without it use the first gallery view. Product photographs, sourcing records and prices stay local. A fresh checkout opens with empty shelves.
+The interface and shop illustrations live under `.docs/storefront/`. The preview reads the shopper-facing catalog and images from `.docs/ui-plan.local/shop-public/`. Each entry in `catalog.json` has an ID, a room key, a name, a product type (`kind`), a price in cents, a description, search terms, specifications and a `views` array of photo URLs, labels and alt text. The gallery shows the first full-size product photo. Compact rows use the optional `thumbnail` URL and fall back to the same photo. Product photographs, sourcing records and prices stay local. A fresh checkout opens with empty shelves.

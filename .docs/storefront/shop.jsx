@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { HashRouter, Link, matchPath, useLocation, useNavigate, useNavigationType } from "react-router";
 import { Dialog } from "./dialog";
@@ -12,16 +12,11 @@ import "./floor-plan.css";
 const bagKey = "sunny:shop-bag";
 const formatUSD = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 0, maximumFractionDigits: 2 });
 const price = cents => formatUSD.format(cents / 100);
-const smallScreen = window.matchMedia("(max-width: 560px)");
-function onScreenChange(notify) {
-  smallScreen.addEventListener("change", notify);
-  return () => smallScreen.removeEventListener("change", notify);
-}
 
-function Header({ query, onSearch, count, onBag }) {
+function Header({ query, view, onSearch, count, onBag }) {
   const input = useRef(null);
   return <header className="topbar">
-    <Link className="brand" to={roomPath()} title="Sunny Demo Co. home">
+    <Link className="brand" to={roomPath("all", "", view)} title="Sunny Demo Co. home">
       <span className="wordmark">Sunny</span>{" "}<span className="brand-suffix">Demo <br/>Co.</span>
     </Link>
     <div className="toolbar">
@@ -45,7 +40,7 @@ function LayoutSwitch({ view, setView }) {
   </div>;
 }
 
-function Browse({ room, query, products, layout, setLayout, add, pending, failed, retry, clear }) {
+function Browse({ room, query, back, linkedView, products, layout, setLayout, add, pending, failed, retry, clear }) {
   const term = query.trim().toLocaleLowerCase();
   const words = term.replaceAll("&", " and ").trim().split(/\s+/);
   const matches = products.filter(product => {
@@ -53,23 +48,24 @@ function Browse({ room, query, products, layout, setLayout, add, pending, failed
     const text = [product.name, product.kind, rooms[product.room]?.name, product.terms].join(" ").toLocaleLowerCase().replaceAll("&", " and ");
     return words.every(word => text.includes(word));
   });
+  const from = new URLSearchParams();
+  if (term || room === "all") from.set("from", room);
+  if (term) from.set("q", query);
+  if (linkedView) from.set("view", linkedView);
+  const suffix = from.size ? "?" + from : "";
   return <section className="browse">
     <div className="shelf-heading">
-      <div><h1 tabIndex="-1" data-view-title>{term ? "Search results" : shelfTitle(room)}<i>.</i></h1>
+      <div className="shelf-title"><h1 tabIndex="-1" data-view-title>{term ? "Search results" : shelfTitle(room)}</h1>
         {!pending && !failed && <p className="shelf-count">{matches.length} {matches.length === 1 ? "product" : "products"}{term && <> for “{query.trim()}”</>}</p>}
       </div>
       <LayoutSwitch view={layout} setView={setLayout}/>
     </div>
     {matches.length ? <ul className={"product-list " + layout} data-shelf={room} aria-label={term ? "Search results" : shelfTitle(room)}>
       {matches.map(p => {
-        const from = new URLSearchParams();
-        if (term || room === "all") from.set("from", room);
-        if (term) from.set("q", query);
-        const suffix = from.size ? "?" + from : "";
         const photo = p.views[0];
-        return <li key={p.id} className="product-tile" data-tone={p.tone}>
-          <Link id={"tile-" + p.id} className="tile-link" to={"/item/" + p.id + suffix} state={{ back: roomPath(room, query) }} aria-label={"View " + p.name + ", " + price(p.price)}>
-            <span className="tile-photo" data-scene={Boolean(p.scene)}><img src={p.thumbnail || photo.src} alt={photo.alt} loading="lazy" decoding="async"/></span>
+        return <li key={p.id} className="product-tile">
+          <Link id={"tile-" + p.id} className="tile-link" to={"/item/" + p.id + suffix} state={{ back }} aria-label={"View " + p.name + ", " + price(p.price)}>
+            <span className="tile-photo" data-scene={Boolean(p.scene)}><img src={layout === "list" && p.thumbnail ? p.thumbnail : photo.src} alt={photo.alt} loading="lazy" decoding="async"/></span>
             <span className="tile-copy"><span className="tile-name">{p.name}</span><span className="tile-price">{price(p.price)}</span></span>
           </Link>
           <button className="mini-add" type="button" aria-label={"Add " + p.name + " to bag"} title={"Add " + p.name + " to bag"} onClick={() => add(p)}><Icon name="plus"/></button>
@@ -189,9 +185,8 @@ function Shop() {
   const [notice, setNotice] = useState("");
   const noticeTimer = useRef(null);
   const [preferredLayout, setLayout] = useState(() => {
-    try { return localStorage.getItem("sunny:layout"); } catch { return null; }
+    try { return localStorage.getItem("sunny:layout") === "list" ? "list" : "grid"; } catch { return "grid"; }
   });
-  const compact = useSyncExternalStore(onScreenChange, () => smallScreen.matches);
   const location = useLocation();
   const navigate = useNavigate();
   const navigationType = useNavigationType();
@@ -200,15 +195,16 @@ function Shop() {
   const products = catalog || [];
   const params = new URLSearchParams(location.search);
   const query = params.get("q") || "";
+  const requestedView = params.get("view");
+  const linkedView = ["grid", "list"].includes(requestedView) ? requestedView : "";
+  const layout = linkedView || preferredLayout;
   const itemID = matchPath("/item/:id", location.pathname)?.params.id;
   const product = products.find(p => p.id === itemID);
   const routeRoom = matchPath("/room/:room", location.pathname)?.params.room;
   const origin = params.get("from");
   let room = Object.hasOwn(rooms, routeRoom) ? routeRoom : "all";
   if (itemID) room = origin === "all" || Object.hasOwn(rooms, origin) ? origin : product?.room || "all";
-  const defaultLayout = room === "all" && !compact ? "grid" : "list";
-  const layout = ["grid", "list"].includes(preferredLayout) ? preferredLayout : defaultLayout;
-  const back = roomPath(room, query);
+  const back = roomPath(room, query, linkedView);
   const previousView = useRef(location.pathname);
 
   useEffect(() => {
@@ -274,7 +270,7 @@ function Shop() {
     if (delta > 0 && !bagOpen) announce(p.name + " added to bag");
   }
   function onSearch(value) {
-    navigate(roomPath(room, value), { replace: !itemID && Boolean(query) });
+    navigate(roomPath(room, value, linkedView), { replace: !itemID && Boolean(query) });
   }
   function goBack(event) {
     if (location.state?.back !== back || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -284,18 +280,19 @@ function Shop() {
   function changeLayout(value) {
     setLayout(value);
     try { localStorage.setItem("sunny:layout", value); } catch {}
+    if (linkedView && value !== linkedView) navigate(roomPath(room, query, value), { replace: true });
   }
 
   const count = Object.values(bag).reduce((sum, qty) => sum + qty, 0);
   return <div className="shell" data-detail={Boolean(product)}>
     <a className="skip" href="#stock" onClick={event => { event.preventDefault(); document.getElementById("stock").focus(); }}>Skip to products</a>
-    <Header query={query} onSearch={onSearch} count={count} onBag={() => openBag(true)}/>
+    <Header query={query} view={linkedView} onSearch={onSearch} count={count} onBag={() => openBag(true)}/>
     <div className="shop-body">
-      <RoomMap active={product?.room || (query.trim() ? null : room)} products={products}/>
+      <RoomMap active={product?.room || (query.trim() ? null : room)} products={products} view={linkedView}/>
       <main ref={stock} id="stock" className="stock" tabIndex="-1">
         {product ? <Detail key={product.id} product={product} back={back} backLabel={query ? "Back to results" : room === "all" ? "Back to all products" : "Back to " + rooms[room].name} goBack={goBack} add={p => updateBag(p, 1)}/> :
           itemID && catalog ? <section className="empty-shelf"><h1 tabIndex="-1" data-view-title>Item unavailable</h1><Link className="back-link" to={back}>Back to the shelf <Icon name="arrow"/></Link></section> :
-          <Browse room={room} query={query} products={products} layout={layout} setLayout={changeLayout} add={p => updateBag(p, 1)} pending={!catalog && !failed}
+          <Browse room={room} query={query} back={back} linkedView={linkedView} products={products} layout={layout} setLayout={changeLayout} add={p => updateBag(p, 1)} pending={!catalog && !failed}
             failed={failed} retry={() => retry(n => n + 1)} clear={() => onSearch("")}/>}
       </main>
     </div>

@@ -7,8 +7,8 @@ import floorPlan from "./assets/expanded-floor.webp";
 const stations = Object.entries(rooms);
 export { floorPlan };
 
-export function RoomMap({ active, products }) {
-  const [expanded, setExpanded] = useState(true);
+export function RoomMap({ active, products, view }) {
+  const [expanded, setExpanded] = useState(active === "all" || !active);
   const [hovered, setHovered] = useState(null);
   const toggle = useRef(null);
   const counts = {};
@@ -23,7 +23,7 @@ export function RoomMap({ active, products }) {
   }
   function linkProps(id) {
     return {
-      to: roomPath(id), onClick: selectRoom,
+      to: roomPath(id, "", view), onClick: selectRoom,
       onPointerEnter: () => setHovered(id), onPointerLeave: () => setHovered(null),
       onFocus: () => setHovered(id), onBlur: () => setHovered(null),
     };
@@ -43,7 +43,7 @@ export function RoomMap({ active, products }) {
         onClick={() => setExpanded(!expanded)}>
         Shop by room <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
       </button>
-      <Link to={roomPath()} className="shop-all" aria-current={active === "all" ? "page" : undefined} onClick={selectRoom}>
+      <Link to={roomPath("all", "", view)} className="shop-all" aria-current={active === "all" ? "page" : undefined} onClick={selectRoom}>
         <Icon name="grid"/> All products
       </Link>
     </div>
