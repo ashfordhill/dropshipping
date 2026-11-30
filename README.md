@@ -1,33 +1,62 @@
-# dropshipping
+# dropshipping <!-- omit from toc -->
 
 <p align="center"><img src=".docs/main-idea.png" width="400"/></p>
 
-Have a non-SWE friend who wants to trial doing something like the above diagram, so I am helping with the software side of things. 
+- [Storefront Demo](#storefront-demo)
+  - [IKEA Ideas](#ikea-ideas)
+  - [Live Demo](#live-demo)
+- [Backend](#backend)
+- [Archive](#archive)
+  - [Jeeves v1](#jeeves-v1)
+  - [Jeeves v0](#jeeves-v0)
 
-Besides having a website for listing products and placing orders, it would be ideal to have the UI support different skins so that multiple "brands" could be created pretty easily, since consumer interests are sensitive to change with trends.
 
-Run `npm run dev:shop` to open the local design preview. Explore five rooms rendered from maker photographs, select an object to see its dimensions and original product views, or scan the compact product index. The furnished rooms, maker galleries and demo prices live in the local checkout. [Open the kitchen](http://127.0.0.1:5174/) · [All products](http://127.0.0.1:5174/#/catalog) · [Storefront UI plan](.docs/STOREFRONT_UI.md)
+## Storefront Demo
 
-## Run the demo storefront
+### IKEA Ideas
 
-This repo uses line 2 of the dropshipping trial, from commit `4e1cce7`. Both demo brands share one catalog, checkout, fulfillment workflow, and operator console. Each brand supplies its own theme, home sections, and product selection.
+After messing around with different design possibilities, I thought AI could be leveraged to make generated images with 'rooms'. IKEA sometimes does this with their own products:
 
-From a fresh checkout with Node.js 24, run these commands in order. Seeding loads the demo brands and replaces the local catalog with fixture products.
+<p align="center">
+  <img src=".docs/ux/ikea.png" alt="IKEA room showcase" width="800"/>
+</p>
 
-```sh
-npm ci
-npm run db:migrate:local
-npm run db:seed:local
-npm run dev
-```
+This can be seen in the last image of [this product listing](https://www.ikea.com/us/en/p/skadis-pegboard-black-50534378/). It's clearly not the primary way they advertise their products, but I've always loved this style of shopping. The modern UX of online stores feels so generic and bland after a while. Seeing a product in a room, especially when curating a brand. 
 
-Open [Sunny Demo Co.](http://demo.localhost:5173/) or [Slate Demo Studio](http://demo-alt.localhost:5173/). The demo uses fake checkout. You can follow an order in the [operator console](http://demo.localhost:5173/admin/) and read its confirmation in the [local email outbox](http://demo.localhost:5173/dev/outbox).
+### Live Demo
 
-## Jeeves Diagram
+See at [shop.ashhill.dev](https://shop.ashhill.dev/).
 
-### v1
+So why not use AI generated images to mix different products together without needing to stage a real environment? Plus, it can just look nicer than a thumbnail mixed with dozens of others on a white background with endless scrolling.
 
-![a](.docs/jeeves/v1.png)
+<p align="center">
+  <img src=".docs/ux/kitchen.gif" alt="Kitchen room shopping demo" width="800"/>
+</p>
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src=".docs/ux/gaming-wall.png" alt="Gaming wall room" width="100%"/>
+    </td>
+    <td width="50%" align="center">
+      <img src=".docs/ux/plant-room.png" alt="Plant room" width="100%"/>
+    </td>
+  </tr>
+</table>
+
+## Backend
+
+The backend went through several iterations when I was evaluating [Jeeves](https://www.github.com/ashfordhill). I'm going to revisit it with [Munkee](https://www.github.com/munkee) at a different point to finish it out, probably with heavy hand in additional prompting to make sure it's solid quality.
+
+---
+---
+---
+
+## Archive
+
+### Jeeves v1
+
+![](.docs/jeeves/v1.png)
 
 I had Fable 5.2 take a look at the diagram. It addressed the 'too many arrows' thing on its own.
 
@@ -38,7 +67,7 @@ I had Fable 5.2 take a look at the diagram. It addressed the 'too many arrows' t
 
 So far so good then!
 
-### v0
+### Jeeves v0
 
 ![](.docs/jeeves/v0.png)
 
