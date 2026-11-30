@@ -1,37 +1,37 @@
-# Sunny Demo Co. storefront preview
+# Sunny Demo Co. showroom
 
-Run `npm run dev:shop` with Node.js 24. The shop opens on All products. The earlier floor-plan bookmark opens the same storefront. [Open the shop](http://127.0.0.1:5174/) · [Floor-plan bookmark](http://127.0.0.1:5174/study.html)
+Run `npm run dev:shop` with Node.js 24. The local design preview opens in a photoreal kitchen. The arrows at either side of the photograph change rooms. The room thumbnails also work as direct links. [Open the showroom](http://127.0.0.1:5174/) · [Browse all products](http://127.0.0.1:5174/#/catalog)
 
-## Shop by room
+## Shopping the rooms
 
-The illustrated menu occupies about a third of a desktop screen. Click the furniture or its sign to visit a shelf. Hovering a room lights its footprint, and its sign stays yellow while browsing that department. On a phone the map has a text key with product counts. Choosing a department folds the map away to give its photos more space. Direct department links open with the map folded. “Shop by room” opens it again.
+Click the object itself, its numbered marker, or its matching row under **In this room**. The product panel shows a studio photo, price, description and actual measurements. **Show 10 cm guide** draws a reference line at the depth of the selected item. **Enlarge room** opens a larger photograph with the same interactive objects. Drag the enlarged photo with a mouse, swipe it on a phone, or focus it and use the arrow keys to pan.
 
-| On the map | Department |
+| Room | Local selection |
 | --- | --- |
-| Writing desk and lamp | [Desk](http://127.0.0.1:5174/#/room/desk) |
-| Tiled alcove with a sink | [Bathroom](http://127.0.0.1:5174/#/room/bathroom) |
-| Potted tree beside the stairs | [Plants](http://127.0.0.1:5174/#/room/plants) |
-| Table set for chess | [Games & Toys](http://127.0.0.1:5174/#/room/games-toys) |
-| Stove and hanging pans | [Kitchen](http://127.0.0.1:5174/#/room/kitchen) |
+| [Kitchen](http://127.0.0.1:5174/#/room/kitchen) | Four countertop items |
+| [Gaming desk](http://127.0.0.1:5174/#/room/desk) | Seven items including a keyboard, mouse and controller stand |
+| [Plant room](http://127.0.0.1:5174/#/room/plants) | Six watering, planting and propagation items |
+| [Bathroom](http://127.0.0.1:5174/#/room/bathroom) | Four vanity and shower items |
+| [Games & toys](http://127.0.0.1:5174/#/room/games-toys) | Three tabletop games |
 
-The built-in ImageGen tool extended the original two-room illustration. Both pieces use inked edges, honey-colored wood and paper grain. The department names, focus states and click targets are drawn in the interface so shoppers can use a keyboard or tap a sign. [Original floor plan](storefront/assets/studio-floor.webp) · [Original art brief](storefront/studio-floor.prompt.txt) · [Five-room artwork](storefront/assets/expanded-floor.webp) · [Expansion brief](storefront/expanded-floor.prompt.txt)
+The five backgrounds are original ImageGen photographs of fictional rooms. The merchandise comes from actual product photographs placed on the surfaces. Only the merchandise is interactive. For example, the gaming desk’s console and monitor are furnishings. The briefs specify the surfaces, camera and scale references used in each image. [Room photographs](storefront/assets/rooms/) · [Generation briefs](storefront/room-photography.prompt.txt)
 
-## Browsing and inspecting
+## How scale works
 
-All products and each department open with a photo gallery. A mint tab names the department on a light panel. The gallery fits three square photographs across a wide screen and two across a phone or narrow desktop pane. A green add button overlaps the lower-right corner of each photograph. The name and USD price sit underneath. The Plants shelf shows the full two-row desktop layout. [Open the Plants gallery](http://127.0.0.1:5174/#/room/plants?view=grid)
+The room photographs have a common coordinate system of 1536 × 1024 pixels. Each item is anchored to its contact point and sized from a physical measurement matched to a feature in its own photograph. That feature can be a keyboard edge, a cup diameter, or the trunk of an assembled toy. Each room uses a scale reference in its image. The kitchen and bathroom use tile spacing, the gaming desk uses monitor width, and the plant and games rooms use the edges of their respective tables. The renderer accounts for surface depth. The kitchen also recedes horizontally along its backsplash. The photograph, product, hit area, and ruler resize together.
 
-The two controls at the top right switch between the gallery and compact rows. The shop remembers the shopper’s choice. A shared shelf link can open a specific view. Search covers names, departments and product terms across the whole shop.
+The displayed dimensions describe the product or the named part. The room gives an approximate impression of its physical size. The perspective of the generated room and the angle of the source photograph both affect its appearance. The 10 cm guide uses the same local scale as the selected product.
 
-Each product opens at its own URL. The main photograph shows the full frame. Picture thumbnails select the other views and support the arrow keys. Selecting the main photo opens a larger viewer with a magnifier. Back returns to the originating shelf or search and restores the shopper’s place.
+## Catalog and product views
 
-The local preview has 21 products and 66 gallery photos, with three or four distinct photographs for every product. Plants has six products. Desk, Bathroom and Kitchen each have four, and Games & Toys has three.
+**All products** shows the complete local selection of 24 products in one compact, alphabetized index. Each row has a thumbnail, one-line description, demo price and add button. Search and the room filter can be combined and shared in a URL. The index takes its cue from McMaster-Carr’s scannable catalog. [McMaster-Carr](https://www.mcmaster.com/)
 
-## Bag and footer
+**Product details** opens a dedicated page with thumbnail navigation and an enlarged photo viewer. The local assortment includes 75 gallery photos, with at least three distinct views per product. Back restores the selected room item or the catalog search. Room selection and individual products can be bookmarked, and the previous `study.html` entry point still opens the shop.
 
-The small add button leaves the shopper on the shelf. The bag combines all departments, supports quantity changes and keeps its contents after a refresh. Prices and subtotals use illustrative USD amounts. The separate storefront on port 5173 runs the fixture checkout.
+The bag persists locally across visits and rooms, with quantity controls and USD subtotals. Prices are illustrative. The slim footer shares a room or product through an Instagram-compatible photo, X, or email. The fixture checkout runs in the separate application on port 5173.
 
-The slim footer has a price note and three share icons. Instagram uses the device share sheet where file sharing is supported and saves a JPEG on desktop. X opens a post composer and Email opens a draft. Shares include the product or room name, plus the URL when served on a public host.
+## Catalog and assets
 
-## Local catalog
+The tracked interface, generated room photos and isolated storefront configuration live under `.docs/storefront/`. The local catalog, supplier photographs, cutouts and illustrative prices live under `.docs/ui-plan.local/shop-public/`. Source links, evidence and measurement records live under `.docs/sourcing.local/room-realism/`. A fresh checkout shows the five rooms with an empty catalog.
 
-The interface and shop illustrations live under `.docs/storefront/`. The preview reads the shopper-facing catalog and images from `.docs/ui-plan.local/shop-public/`. Each entry in `catalog.json` has an ID, a room key, a name, a product type (`kind`), a price in cents, a description, search terms, specifications and a `views` array of photo URLs, labels and alt text. The gallery shows the first full-size product photo. Compact rows use the optional `thumbnail` URL and fall back to the same photo. Product photographs, sourcing records and prices stay local. A fresh checkout opens with empty shelves.
+A catalog entry supplies the existing price in cents, room, product description, specifications and photo gallery. The optional `summary` is used in the index. A `roomObject` supplies a transparent image, reference image dimensions, a measured span in millimeters and pixels, an anchor, a human-readable size and the product’s marker position. The 64 × 64 SVG hit shape follows the product’s visible silhouette. A product can appear in the catalog before room photography is prepared.
