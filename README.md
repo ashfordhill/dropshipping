@@ -6,7 +6,7 @@ Have a non-SWE friend who wants to trial doing something like the above diagram,
 
 Besides having a website for listing products and placing orders, it would be ideal to have the UI support different skins so that multiple "brands" could be created pretty easily, since consumer interests are sensitive to change with trends.
 
-Run `npm run dev:shop` to open the local design preview. Explore five photoreal rooms, select an object to see its dimensions, or scan the compact product index. Genuine product photos and demo prices live in the local checkout. [Open the kitchen](http://127.0.0.1:5174/) · [All products](http://127.0.0.1:5174/#/catalog) · [Storefront UI plan](.docs/STOREFRONT_UI.md)
+Run `npm run dev:shop` to open the local design preview. Explore five rooms rendered from maker photographs, select an object to see its dimensions and original product views, or scan the compact product index. The furnished rooms, maker galleries and demo prices live in the local checkout. [Open the kitchen](http://127.0.0.1:5174/) · [All products](http://127.0.0.1:5174/#/catalog) · [Storefront UI plan](.docs/STOREFRONT_UI.md)
 
 ## Run the demo storefront
 

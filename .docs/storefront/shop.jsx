@@ -6,6 +6,7 @@ import { Dialog } from "./dialog";
 import { Gallery } from "./gallery";
 import { Icon } from "./icons";
 import { RoomViewer } from "./room-viewer";
+import { loadShowroom } from "./showroom";
 import { catalogPath, projectObject, roomById, roomPath, rooms } from "./rooms";
 import "./shop.css";
 
@@ -49,7 +50,7 @@ function Header({ inRooms, inCatalog, count, openBag }) {
   );
 }
 
-function Detail({ product, back, backLabel, add, goBack }) {
+function Detail({ product, back, backLabel, add, goBack, room, fromCatalog }) {
   return (
     <article className="detail">
       <Link to={back} onClick={goBack} className="back-link">
@@ -69,6 +70,11 @@ function Detail({ product, back, backLabel, add, goBack }) {
           <button type="button" className="buy-key" onClick={() => add(product)}>
             Add to bag <Icon name="plus" />
           </button>
+          {fromCatalog && product.roomObject && (
+            <Link className="details-link" to={roomPath(room.id, product.id)}>
+              See it in {room.title.toLowerCase()} <Icon name="arrow" />
+            </Link>
+          )}
           <dl className="specs">
             {product.roomObject && (
               <div>
@@ -210,11 +216,12 @@ function Footer({ product, products, room, isCatalog, notice }) {
     body: message + (local ? "" : "\n" + window.location.href),
   });
   function shareInstagram() {
-    const objects = product
-      ? []
-      : products
-          .filter((p) => p.room === room.id && p.roomObject)
-          .map((p) => ({ object: p.roomObject, bounds: projectObject(room, p.roomObject) }));
+    const objects =
+      product || room.rendered
+        ? []
+        : products
+            .filter((p) => p.room === room.id && p.roomObject)
+            .map((p) => ({ object: p.roomObject, bounds: projectObject(room, p.roomObject) }));
     return sharePhoto(product?.views[0].src || room.image, title, notice, objects);
   }
   return (
@@ -255,7 +262,9 @@ function Footer({ product, products, room, isCatalog, notice }) {
 }
 
 function Shop() {
-  const [catalog, setCatalog] = useState(null);
+  const [showroom, setShowroom] = useState(null);
+  const catalog = showroom?.products;
+  const roomList = showroom?.rooms || rooms;
   const [failed, setFailed] = useState(false);
   const [attempt, retry] = useState(0);
   const [bag, setBag] = useState({});
@@ -277,7 +286,8 @@ function Shop() {
     (!itemID && (params.has("q") || params.has("view"))) ||
     routeRoom === "all";
   const filter = roomById[params.get("room")]?.id || (isCatalog && !query && roomById[routeRoom]?.id) || "";
-  const room = roomById[routeRoom] || roomById[product?.room] || rooms[0];
+  const roomID = roomById[routeRoom]?.id || product?.room;
+  const room = roomList.find((next) => next.id === roomID) || roomList[0];
   const here = location.pathname + location.search;
   const legacyFrom = params.get("from");
   const fallback =
@@ -294,12 +304,9 @@ function Shop() {
   useEffect(() => {
     const controller = new AbortController();
     setFailed(false);
-    fetch("/catalog.json", { signal: controller.signal })
-      .then(async (response) => {
-        if (!response.ok) throw new Error("Catalog unavailable");
-        const items = await response.json();
-        if (!Array.isArray(items)) throw new Error("Invalid catalog");
-        setCatalog(items);
+    loadShowroom(rooms, controller.signal)
+      .then((data) => {
+        if (!controller.signal.aborted) setShowroom(data);
       })
       .catch(() => {
         if (!controller.signal.aborted) setFailed(true);
@@ -394,6 +401,8 @@ function Shop() {
               backLabel={fromCatalog ? "Back to all products" : "Back to " + room.title.toLowerCase()}
               add={add}
               goBack={goBack}
+              room={room}
+              fromCatalog={fromCatalog}
             />
           ) : (
             <div className="empty-state" role="status">
@@ -424,6 +433,7 @@ function Shop() {
           />
         ) : (
           <RoomViewer
+            rooms={roomList}
             notice={notice}
             room={room}
             products={products}

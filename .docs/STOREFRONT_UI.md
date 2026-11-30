@@ -8,30 +8,32 @@ Click the object itself, its numbered marker, or its matching row under **In thi
 
 | Room | Local selection |
 | --- | --- |
-| [Kitchen](http://127.0.0.1:5174/#/room/kitchen) | Four countertop items |
-| [Gaming desk](http://127.0.0.1:5174/#/room/desk) | Seven items including a keyboard, mouse and controller stand |
-| [Plant room](http://127.0.0.1:5174/#/room/plants) | Six watering, planting and propagation items |
-| [Bathroom](http://127.0.0.1:5174/#/room/bathroom) | Four vanity and shower items |
-| [Games & toys](http://127.0.0.1:5174/#/room/games-toys) | Three tabletop games |
+| [Kitchen](http://127.0.0.1:5174/#/room/kitchen) | Stovetop kettle, glass pour-over brewer, stoneware mug and raised oak tray |
+| [Gaming desk](http://127.0.0.1:5174/#/room/desk) | Keyboard, mouse, felt and cork desk mat, and controller stand |
+| [Plant room](http://127.0.0.1:5174/#/room/plants) | Watering can, copper mister, propagation vases and tabletop greenhouse |
+| [Bathroom](http://127.0.0.1:5174/#/room/bathroom) | Soap dispenser, travertine tray and smoked-glass carafe set |
+| [Games & toys](http://127.0.0.1:5174/#/room/games-toys) | Walnut backgammon, brass four-in-a-row and marble solitaire |
 
-The five backgrounds are original ImageGen photographs of fictional rooms. The merchandise comes from actual product photographs placed on the surfaces. Only the merchandise is interactive. For example, the gaming desk’s console and monitor are furnishings. The briefs specify the surfaces, camera and scale references used in each image. [Room photographs](storefront/assets/rooms/) · [Generation briefs](storefront/room-photography.prompt.txt)
+Each room is one AI-generated photograph. On the kitchen tray, the glass brewer reflects the green backsplash and the mug casts a shadow onto the oak. Clicking the glass selects the brewer. Clicking the exposed wood selects the tray. The same convention applies to the other rooms. The console and monitor on the gaming desk are furnishings.
 
-## How scale works
+## Rendering from maker photographs
 
-The room photographs have a common coordinate system of 1536 × 1024 pixels. Each item is anchored to its contact point and sized from a physical measurement matched to a feature in its own photograph. That feature can be a keyboard edge, a cup diameter, or the trunk of an assembled toy. Each room uses a scale reference in its image. The kitchen and bathroom use tile spacing, the gaming desk uses monitor width, and the plant and games rooms use the edges of their respective tables. The renderer accounts for surface depth. The kitchen also recedes horizontally along its backsplash. The photograph, product, hit area, and ruler resize together.
+1. Start with the empty room, two or three clear maker photographs of the same item and finish, and its published measurements. Choose angles that show the silhouette, sides and distinctive details.
+2. Supply the room and product references together. Specify the contact surface, camera angle, light direction and one familiar size reference. For example, place the brewer on the oak tray next to 100 mm backsplash tiles. Ask the model to render the whole scene so the glass transmits the background and the brewer casts a shadow onto the tray.
+3. Compare the rendered product with the maker views. Check the handle shape, finish, proportions and size against nearby objects. Revise the image before tracing clickable outlines. The local rooms were made with ImageGen. FLUX.2 also supports editing a scene with multiple image references. For dimension-critical shots, a supplier CAD model in Blender Cycles gives direct control over geometry and contact shadows. [FLUX.2 multi-reference editing](https://help.bfl.ai/articles/6546682167-what-is-multi-reference-editing) · [Blender Cycles](https://www.blender.org/features/rendering/)
 
-The displayed dimensions describe the product or the named part. The room gives an approximate impression of its physical size. The perspective of the generated room and the angle of the source photograph both affect its appearance. The 10 cm guide uses the same local scale as the selected product.
+The **10 cm guide** uses a measured feature in the finished photograph, such as a keyboard edge or the counter tile at an item's depth. The 1536 × 1024 photograph, clickable outlines and guide resize together. Room scale is approximate. The product panel gives the maker’s measurements and identifies the part or configuration they describe.
 
 ## Catalog and product views
 
-**All products** shows the complete local selection of 24 products in one compact, alphabetized index. Each row has a thumbnail, one-line description, demo price and add button. Search and the room filter can be combined and shared in a URL. The index takes its cue from McMaster-Carr’s scannable catalog. [McMaster-Carr](https://www.mcmaster.com/)
+**All products** shows the local selection of 18 products in one compact, alphabetized index. Each row has a thumbnail, one-line description, demo price and add button. Search and the room filter can be combined and shared in a URL. The index takes its cue from McMaster-Carr’s scannable catalog. [McMaster-Carr](https://www.mcmaster.com/)
 
-**Product details** opens a dedicated page with thumbnail navigation and an enlarged photo viewer. The local assortment includes 75 gallery photos, with at least three distinct views per product. Back restores the selected room item or the catalog search. Room selection and individual products can be bookmarked, and the previous `study.html` entry point still opens the shop.
+**Product details** opens a dedicated page with 59 maker-sourced gallery views across the assortment, at least three per item. Choose a thumbnail to inspect a detail or enlarge the photograph. From the catalog, **See it in the room** selects the item in the room photograph. Back returns to the catalog search or the previously selected item. Room selections and product details can be bookmarked.
 
-The bag persists locally across visits and rooms, with quantity controls and USD subtotals. Prices are illustrative. The slim footer shares a room or product through an Instagram-compatible photo, X, or email. The fixture checkout runs in the separate application on port 5173.
+The bag persists locally across visits and rooms, with quantity controls and USD subtotals. Prices are illustrative and direct fulfillment for the preview assortment is unverified. The slim footer shares a room or product through an Instagram-compatible photo, X, or email. The fixture checkout runs in the separate application on port 5173.
 
 ## Catalog and assets
 
-The tracked interface, generated room photos and isolated storefront configuration live under `.docs/storefront/`. The local catalog, supplier photographs, cutouts and illustrative prices live under `.docs/ui-plan.local/shop-public/`. Source links, evidence and measurement records live under `.docs/sourcing.local/room-realism/`. A fresh checkout shows the five rooms with an empty catalog.
+The tracked interface and empty-room images live under `.docs/storefront/`. A fresh checkout opens those five rooms with an empty catalog. The local checkout includes the finished photographs, catalog and maker galleries. [Empty-room images](storefront/assets/rooms/) · [Empty-room briefs](storefront/room-photography.prompt.txt) · [Local finished photographs](ui-plan.local/shop-public/room-edits/) · [Local rendering prompts](sourcing.local/room-edit/rendered-rooms/)
 
-A catalog entry supplies the existing price in cents, room, product description, specifications and photo gallery. The optional `summary` is used in the index. A `roomObject` supplies a transparent image, reference image dimensions, a measured span in millimeters and pixels, an anchor, a human-readable size and the product’s marker position. The 64 × 64 SVG hit shape follows the product’s visible silhouette. A product can appear in the catalog before room photography is prepared.
+A catalog entry supplies price in cents, room, description, specifications, thumbnail and gallery. An optional `summary` supplies the index description. In the local shop’s public directory, `room-views.json` pairs a versioned catalog with its finished photographs and thumbnails. Each photographed item supplies a bounding box, visible outline, marker and measured span in pixels and millimeters. A product can appear in the catalog before its room photograph is ready. Older local catalogs can still use their own cutouts. Maker sources and trace measurements are kept with the rendering prompts. [Local sourcing records](sourcing.local/room-edit/)

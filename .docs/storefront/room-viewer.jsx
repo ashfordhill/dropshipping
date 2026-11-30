@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { Dialog } from "./dialog";
 import { Icon } from "./icons";
-import { projectObject, roomPath, rooms, sceneHeight, sceneWidth } from "./rooms";
+import { projectObject, roomPath, sceneHeight, sceneWidth } from "./rooms";
 
 const horizontal = (pixels) => (pixels / sceneWidth) * 100 + "%";
 const vertical = (pixels) => (pixels / sceneHeight) * 100 + "%";
@@ -16,7 +16,8 @@ function Scene({ room, items, selected, onSelect, guide, arrows, expand }) {
       object: product.roomObject,
       ...projectObject(room, product.roomObject),
     }))
-    .sort((a, b) => a.y - b.y);
+    .sort((a, b) => (a.object.layer ?? a.y) - (b.object.layer ?? b.y));
+  const photoLayers = room.rendered ? [] : pieces;
   const selectedPiece = pieces.find(({ product }) => product.id === selected?.id);
   const rect = ({ x, y, width, height }) => ({
     left: horizontal(x - width / 2),
@@ -28,6 +29,7 @@ function Scene({ room, items, selected, onSelect, guide, arrows, expand }) {
     <div
       className="scene"
       data-room={room.id}
+      data-rendered={room.rendered || undefined}
       role="group"
       aria-label={room.name + " photograph and shoppable items"}
     >
@@ -40,7 +42,7 @@ function Scene({ room, items, selected, onSelect, guide, arrows, expand }) {
         fetchPriority="high"
         draggable="false"
       />
-      {pieces
+      {photoLayers
         .filter((piece) => piece.object.shadow !== false)
         .map((piece) => (
           <div
@@ -57,7 +59,7 @@ function Scene({ room, items, selected, onSelect, guide, arrows, expand }) {
             />
           </div>
         ))}
-      {pieces.map((piece) => (
+      {photoLayers.map((piece) => (
         <div key={piece.product.id} aria-hidden="true" className="scene-object" style={rect(piece)}>
           <img src={piece.object.src} alt="" draggable="false" />
         </div>
@@ -286,12 +288,12 @@ function ProductRail({
   );
 }
 
-function RoomStrip({ room }) {
+function RoomStrip({ room, rooms, showPhotos }) {
   return (
     <nav className="room-strip" aria-label="Jump to a room">
       {rooms.map((next) => (
         <Link key={next.id} to={roomPath(next.id)} aria-current={next.id === room.id ? "page" : undefined}>
-          <img src={next.thumbnail} width="75" height="50" alt="" decoding="async" />
+          <img src={showPhotos ? next.thumbnail : undefined} width="75" height="50" alt="" decoding="async" />
           <span>{next.name}</span>
         </Link>
       ))}
@@ -301,6 +303,7 @@ function RoomStrip({ room }) {
 
 export function RoomViewer({
   room,
+  rooms,
   products,
   selectedId,
   add,
@@ -409,6 +412,7 @@ export function RoomViewer({
     retry,
   };
   const sceneProps = { room, items, selected, onSelect: (p) => choose(p, true), guide };
+  const showPhotos = !status || Boolean(retry);
   return (
     <div className="showroom">
       <div className="room-heading">
@@ -430,7 +434,11 @@ export function RoomViewer({
       </div>
       <div className="room-layout" onKeyDown={keys}>
         <figure className="room-figure">
-          <Scene {...sceneProps} arrows={arrows} expand={() => enlarge(true)} />
+          {showPhotos ? (
+            <Scene {...sceneProps} arrows={arrows} expand={() => enlarge(true)} />
+          ) : (
+            <div className="scene" aria-hidden="true" />
+          )}
           <figcaption>
             <span>
               <i aria-hidden="true" />
@@ -441,15 +449,18 @@ export function RoomViewer({
                 About scale <Icon name="info" />
               </summary>
               <p>
-                Product photos are sized using the {room.reference.toLowerCase()} as a reference. Select an item
-                for its measurements and a 10 cm guide at its position.
+                {room.rendered
+                  ? "The room was rendered from the makers’ product photos. The 10 cm guide uses a published product dimension or a nearby room feature at the item’s depth."
+                  : "Product photos are sized using the " +
+                    room.reference.toLowerCase() +
+                    " as a reference. Select an item for its measurements and a 10 cm guide at its position."}
               </p>
             </details>
           </figcaption>
         </figure>
         <ProductRail {...railProps} focusRef={heading} />
       </div>
-      <RoomStrip room={room} />
+      <RoomStrip room={room} rooms={rooms} showPhotos={showPhotos} />
       {enlarged && (
         <Dialog title={room.title} className="scene-dialog" onClose={() => enlarge(false)}>
           <div className="large-scene-layout">

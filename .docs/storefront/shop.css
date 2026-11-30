@@ -382,6 +382,9 @@ h1 {
   transform: translate(-50%, -66%);
   pointer-events: auto;
 }
+.scene[data-rendered] .pin-target {
+  transform: translate(-50%, -50%);
+}
 .pin {
   position: relative;
   display: grid;

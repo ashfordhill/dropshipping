@@ -99,6 +99,18 @@ function pixelsPerMm(room, x, y) {
 }
 
 export function projectObject(room, object) {
+  if (object.bounds) {
+    // Bounds and the measured reference belong to the finished photograph,
+    // including its perspective. The hit region and ruler share that frame.
+    const [left, top, right, bottom] = object.bounds;
+    return {
+      x: (left + right) / 2,
+      y: bottom,
+      width: right - left,
+      height: bottom - top,
+      ruler: (100 * object.referencePixels) / object.referenceMm,
+    };
+  }
   const { x, y, calibrationY = y, imageWidth, imageHeight, referenceMm, referencePixels } = object;
   const density = pixelsPerMm(room, x, calibrationY);
   const factor = (density * referenceMm) / referencePixels;
