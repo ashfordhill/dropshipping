@@ -21,7 +21,14 @@ After messing around with different design possibilities, I thought AI could be 
   <img src=".docs/ux/ikea.png" alt="IKEA room showcase" width="800"/>
 </p>
 
-This can be seen in the last image of [this product listing](https://www.ikea.com/us/en/p/skadis-pegboard-black-50534378/). It's clearly not the primary way they advertise their products, but I've always loved this style of shopping. The modern UX of online stores feels so generic and bland after a while. Seeing a product in a room, especially when curating a brand. 
+This can be seen in the last image of [this product listing](https://www.ikea.com/us/en/p/skadis-pegboard-black-50534378/). It's clearly not the primary way they list their products, but I've always loved this style of shopping. 
+
+The modern UX of online stores feels so generic and reptitive after a while. See what I mean with:
+
+- https://www.storefront.design/
+- https://storefolio.co/
+
+If that's how all brands are doing things, are they really standing out?
 
 ### Live Demo
 
