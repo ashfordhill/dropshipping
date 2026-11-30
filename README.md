@@ -13,6 +13,8 @@
 
 ## Storefront Demo
 
+> This demo was spun up with Astra 6.2 on max. It struggled coming up with too much novelty compared to Claude but it really nailed the AI image and slight spin on current UX formatting well. 
+
 ### IKEA Ideas
 
 After messing around with different design possibilities, I thought AI could be leveraged to make generated images with 'rooms'. IKEA sometimes does this with their own products:
