@@ -58,21 +58,19 @@ const settings = [
   ],
 ];
 
-const files = import.meta.glob("./assets/rooms/*.webp", { eager: true, import: "default" });
+const legacyImages = import.meta.env.DEV ? "/assets/rooms/" : "/legacy-rooms/";
 export const rooms = settings.map(([id, name, title, alt, reference, scale]) => ({
   id,
+  width: sceneWidth,
+  height: sceneHeight,
   name,
   title,
   alt,
   reference,
   scale,
-  image: files["./assets/rooms/" + id + ".webp"],
-  thumbnail: files["./assets/rooms/" + id + "-thumb.webp"],
+  image: legacyImages + id + ".webp",
+  thumbnail: legacyImages + id + "-thumb.webp",
 }));
-export const roomById = Object.assign(
-  Object.create(null),
-  Object.fromEntries(rooms.map((room) => [room.id, room])),
-);
 
 export function roomPath(id, item) {
   const path = "/room/" + id;
@@ -108,7 +106,7 @@ export function projectObject(room, object) {
       y: bottom,
       width: right - left,
       height: bottom - top,
-      ruler: (100 * object.referencePixels) / object.referenceMm,
+      ruler: object.referenceMm ? (100 * object.referencePixels) / object.referenceMm : null,
     };
   }
   const { x, y, calibrationY = y, imageWidth, imageHeight, referenceMm, referencePixels } = object;

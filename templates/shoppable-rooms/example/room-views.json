@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "brand": { "id": "window-studio", "name": "Window", "suffix": "Studio" },
+  "catalog": "/catalog.json",
+  "rooms": [{
+    "id": "window-counter",
+    "name": "Window counter",
+    "title": "The window counter",
+    "image": "/images/window-counter.webp",
+    "thumbnail": "/images/window-counter-thumb.webp",
+    "alt": "A small oak board leans against green tiles behind a ribbed glass by the window.",
+    "caption": "AI-generated room",
+    "scaleNote": "The guide uses the fictional board’s 23 cm height.",
+    "width": 690,
+    "height": 540,
+    "hotspots": [{
+      "product": "oak-paddle-board",
+      "pin": [280, 270],
+      "polygons": [
+        [[209,126],[213,114],[224,107],[237,110],[247,123],[247,181],[251,202],[267,213],[297,221],[311,231],[316,243],[334,416],[332,429],[323,439],[226,450],[229,362],[220,355],[167,354],[158,251],[162,239],[175,228],[202,216],[214,203],[217,187]],
+        [[220,128],[224,122],[231,123],[236,130],[234,139],[226,140],[220,135]]
+      ],
+      "sizeLabel": "23 cm tall (sample size)",
+      "measure": { "mm": 230, "pixels": 343 }
+    }]
+  }]
+}

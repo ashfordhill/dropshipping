@@ -757,7 +757,7 @@ figcaption b {
 }
 .room-strip {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--rooms, 5), minmax(0, 1fr));
   gap: 14px;
   margin: 24px 0 28px;
   border-top: 1px solid var(--line);
@@ -1239,7 +1239,7 @@ body:has(dialog[open]) {
   overscroll-behavior-x: contain;
 }
 .scene-pan .scene {
-  width: max(100%, min(1536px, 144vw));
+  width: max(100%, min(var(--photo-width, 1536px), 144vw));
 }
 .scene-dialog .room-row {
   padding-block: 8px;

@@ -7,10 +7,9 @@ import { Gallery } from "./gallery";
 import { Icon } from "./icons";
 import { RoomViewer } from "./room-viewer";
 import { loadShowroom } from "./showroom";
-import { catalogPath, projectObject, roomById, roomPath, rooms } from "./rooms";
+import { catalogPath, projectObject, roomPath, rooms } from "./rooms";
 import "./shop.css";
 
-const bagKey = "sunny:shop-bag";
 const formatUSD = new Intl.NumberFormat("en-US", {
   style: "currency",
   currency: "USD",
@@ -19,13 +18,13 @@ const formatUSD = new Intl.NumberFormat("en-US", {
 });
 const price = (cents) => formatUSD.format(cents / 100);
 
-function Header({ inRooms, inCatalog, count, openBag }) {
+function Header({ brand, brandName, inRooms, inCatalog, count, openBag }) {
   return (
     <header className="topbar">
       <div className="header-inner">
-        <Link className="brand" to="/" aria-label="Sunny Demo Co. home">
+        <Link className="brand" to="/" aria-label={brandName + " home"}>
           <span className="brand-sun" aria-hidden="true" />
-          Sunny<span className="brand-suffix">Demo Co.</span>
+          {brand.name}{brand.suffix && <span className="brand-suffix">{brand.suffix}</span>}
         </Link>
         <nav className="main-nav" aria-label="Shop navigation">
           <Link to="/" aria-current={inRooms ? "page" : undefined}>
@@ -76,7 +75,7 @@ function Detail({ product, back, backLabel, add, goBack, room, fromCatalog }) {
             </Link>
           )}
           <dl className="specs">
-            {product.roomObject && (
+            {product.roomObject?.sizeLabel && (
               <div>
                 <dt>Actual size</dt>
                 <dd>{product.roomObject.sizeLabel}</dd>
@@ -85,7 +84,7 @@ function Detail({ product, back, backLabel, add, goBack, room, fromCatalog }) {
             {product.specs
               .filter(
                 ([label]) =>
-                  !product.roomObject || !["size", "dimensions", "actual size"].includes(label.toLowerCase()),
+                  !product.roomObject?.sizeLabel || !["size", "dimensions", "actual size"].includes(label.toLowerCase()),
               )
               .map(([label, value]) => (
                 <div key={label}>
@@ -100,14 +99,15 @@ function Detail({ product, back, backLabel, add, goBack, room, fromCatalog }) {
   );
 }
 
-function readBag(products) {
+function readBag(products, bagKey) {
   try {
     const saved = localStorage.getItem(bagKey);
     const previousKey =
       "codex:visualization-widget-state-v2:" +
       JSON.stringify([window.location.pathname, window.location.search]);
     const values =
-      saved === null ? JSON.parse(localStorage.getItem(previousKey))?.privateContent?.bag : JSON.parse(saved);
+      saved === null && bagKey === "sunny:shop-bag"
+        ? JSON.parse(localStorage.getItem(previousKey))?.privateContent?.bag : JSON.parse(saved);
     return Object.fromEntries(
       products.flatMap(({ id }) =>
         Number.isSafeInteger(values?.[id]) && values[id] > 0 ? [[id, values[id]]] : [],
@@ -205,9 +205,9 @@ async function sharePhoto(source, title, onNotice, objects = []) {
   }
 }
 
-function Footer({ product, products, room, isCatalog, notice }) {
+function Footer({ brandName, product, products, room, isCatalog, notice }) {
   const title = product?.name || (isCatalog ? "All products" : room.title);
-  const message = title + " · Sunny Demo Co.";
+  const message = title + " · " + brandName;
   const local = /^(?:.*\.)?localhost$|^127\.|^\[::1\]$/.test(window.location.hostname);
   const share = new URLSearchParams({ text: message });
   if (!local) share.set("url", window.location.href);
@@ -265,6 +265,10 @@ function Shop() {
   const [showroom, setShowroom] = useState(null);
   const catalog = showroom?.products;
   const roomList = showroom?.rooms || rooms;
+  const brand = showroom?.brand || __INITIAL_ROOM_BRAND__;
+  const brandName = [brand.name, brand.suffix].filter(Boolean).join(" ");
+  const bagKey = brand.id + ":shop-bag";
+  const resolveRoom = (value) => roomList.find(r => r.id === value || r.id === showroom?.aliases?.[value]);
   const [failed, setFailed] = useState(false);
   const [attempt, retry] = useState(0);
   const [bag, setBag] = useState({});
@@ -278,22 +282,24 @@ function Shop() {
   const products = catalog || [];
   const params = new URLSearchParams(location.search);
   const itemID = matchPath("/item/:id", location.pathname)?.params.id;
-  const product = products.find((p) => p.id === itemID);
+  const catalogProduct = products.find((p) => p.id === itemID);
   const routeRoom = matchPath("/room/:room", location.pathname)?.params.room;
   const query = params.get("q") || "";
   const isCatalog =
     location.pathname === "/catalog" ||
     (!itemID && (params.has("q") || params.has("view"))) ||
     routeRoom === "all";
-  const filter = roomById[params.get("room")]?.id || (isCatalog && !query && roomById[routeRoom]?.id) || "";
-  const roomID = roomById[routeRoom]?.id || product?.room;
-  const room = roomList.find((next) => next.id === roomID) || roomList[0];
+  const filter = resolveRoom(params.get("room"))?.id || (isCatalog && !query && resolveRoom(routeRoom)?.id) || "";
+  const origin = matchPath("/room/:room", (location.state?.back || "").split("?")[0])?.params.room;
+  const room = resolveRoom(routeRoom) || resolveRoom(origin) || resolveRoom(catalogProduct?.room) || roomList[0];
+  const placement = room.placements?.[itemID];
+  const product = placement && catalogProduct ? { ...catalogProduct, roomObject: placement } : catalogProduct;
   const here = location.pathname + location.search;
   const legacyFrom = params.get("from");
   const fallback =
     legacyFrom === "all" || query
       ? catalogPath(query)
-      : roomPath(roomById[legacyFrom]?.id || room.id, product?.id);
+      : roomPath(resolveRoom(legacyFrom)?.id || room.id, product?.id);
   const back = itemID ? location.state?.back || fallback : here;
   const fromCatalog = back.startsWith("/catalog") || back.includes("view=") || back.includes("q=");
   const view = itemID ? "item:" + itemID : isCatalog ? "catalog" : "room:" + room.id;
@@ -316,15 +322,15 @@ function Shop() {
 
   useEffect(() => {
     if (!catalog) return;
-    const restore = () => setBag(readBag(catalog));
+    const restore = () => setBag(readBag(catalog, bagKey));
     restore();
     window.addEventListener("storage", restore);
     return () => window.removeEventListener("storage", restore);
-  }, [catalog]);
+  }, [catalog, bagKey]);
   useEffect(() => {
     document.title =
-      (itemID ? product?.name || "Product" : isCatalog ? "All products" : room.title) + " · Sunny Demo Co.";
-  }, [itemID, product, isCatalog, room]);
+      (itemID ? product?.name || "Product" : isCatalog ? "All products" : showroom ? room.title : "Rooms") + " · " + brandName;
+  }, [itemID, product?.name, isCatalog, showroom, room.title, brandName]);
   useLayoutEffect(() => {
     const prior = previous.current;
     if (prior.view !== view) {
@@ -353,7 +359,7 @@ function Shop() {
     noticeTimer.current = setTimeout(() => setNotice(""), 2300);
   }
   function updateBag(p, delta) {
-    const next = { ...readBag(products) };
+    const next = { ...readBag(products, bagKey) };
     const quantity = (next[p.id] || 0) + delta;
     if (quantity > 0) next[p.id] = quantity;
     else delete next[p.id];
@@ -386,6 +392,8 @@ function Shop() {
         Skip to content
       </a>
       <Header
+        brand={brand}
+        brandName={brandName}
         inRooms={!isCatalog && !itemID}
         inCatalog={isCatalog}
         count={count}
@@ -422,6 +430,7 @@ function Shop() {
         ) : isCatalog ? (
           <Catalog
             products={products}
+            rooms={roomList}
             query={query}
             filter={filter}
             setFilters={(q, f) => navigate(catalogPath(q, f), { replace: true })}
@@ -431,6 +440,14 @@ function Shop() {
             status={status}
             retry={retryLoad}
           />
+        ) : !showroom ? (
+          <div className="showroom" aria-busy={!failed}>
+            <div className="room-heading">
+              <p role="status">{failed ? status : "Loading rooms…"}</p>
+              {retryLoad && <button className="text-button" onClick={retryLoad}>Try again</button>}
+            </div>
+            <div className="room-layout"><div className="scene" aria-hidden="true" /></div>
+          </div>
         ) : (
           <RoomViewer
             rooms={roomList}
@@ -451,7 +468,7 @@ function Shop() {
           />
         )}
       </main>
-      <Footer room={room} products={products} product={product} isCatalog={isCatalog} notice={announce} />
+      <Footer brandName={brandName} room={room} products={products} product={product} isCatalog={isCatalog} notice={announce} />
       <div className="toast" role="status" aria-live="polite" aria-atomic="true" data-visible={Boolean(notice)}>
         {notice && (
           <>

@@ -2,13 +2,14 @@ import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { Dialog } from "./dialog";
 import { Icon } from "./icons";
-import { projectObject, roomPath, sceneHeight, sceneWidth } from "./rooms";
+import { projectObject, roomPath } from "./rooms";
 
-const horizontal = (pixels) => (pixels / sceneWidth) * 100 + "%";
-const vertical = (pixels) => (pixels / sceneHeight) * 100 + "%";
 const number = (index) => String(index + 1).padStart(2, "0");
 
 function Scene({ room, items, selected, onSelect, guide, arrows, expand }) {
+  const { width: sceneWidth, height: sceneHeight } = room;
+  const horizontal = (pixels) => (pixels / sceneWidth) * 100 + "%";
+  const vertical = (pixels) => (pixels / sceneHeight) * 100 + "%";
   const pieces = items
     .map((product, index) => ({
       product,
@@ -28,6 +29,7 @@ function Scene({ room, items, selected, onSelect, guide, arrows, expand }) {
   return (
     <div
       className="scene"
+      style={{ aspectRatio: sceneWidth + " / " + sceneHeight, "--photo-width": sceneWidth + "px" }}
       data-room={room.id}
       data-rendered={room.rendered || undefined}
       role="group"
@@ -94,7 +96,7 @@ function Scene({ room, items, selected, onSelect, guide, arrows, expand }) {
           </button>
         );
       })}
-      {selectedPiece && guide && (
+      {selectedPiece?.ruler && guide ? (
         <span
           className="size-rule"
           style={{
@@ -110,7 +112,7 @@ function Scene({ room, items, selected, onSelect, guide, arrows, expand }) {
         >
           <span>10 cm</span>
         </span>
-      )}
+      ) : null}
       {arrows}
       {expand && (
         <button className="expand-room" onClick={expand} aria-label="Enlarge room" title="Enlarge room">
@@ -123,8 +125,8 @@ function Scene({ room, items, selected, onSelect, guide, arrows, expand }) {
 
 function centerPan(viewport, room, object) {
   const piece = object && projectObject(room, object);
-  const x = piece ? piece.x / sceneWidth : 0.5;
-  const y = piece ? (piece.y - piece.height * 0.35) / sceneHeight : 0.55;
+  const x = piece ? piece.x / room.width : 0.5;
+  const y = piece ? (piece.y - piece.height * 0.35) / room.height : 0.55;
   viewport.scrollLeft = viewport.scrollWidth * x - viewport.clientWidth / 2;
   viewport.scrollTop = viewport.scrollHeight * y - viewport.clientHeight / 2;
 }
@@ -218,14 +220,14 @@ function ProductRail({
           <img src={selected.views[0].src} alt={selected.views[0].alt} />
         </Link>
         <p className="inspect-copy">{selected.summary || selected.description}</p>
-        {selected.roomObject && (
+        {selected.roomObject?.sizeLabel && (
           <div className="measurements">
             <span>Actual size</span>
             <strong>{selected.roomObject.sizeLabel}</strong>
-            <button onClick={toggleGuide} aria-pressed={guide}>
+            {selected.roomObject.referenceMm && <button onClick={toggleGuide} aria-pressed={guide}>
               <Icon name="ruler" />
               {guide ? "Hide" : "Show"} 10 cm guide
-            </button>
+            </button>}
           </div>
         )}
         <button className="buy-key" onClick={() => add(selected)}>
@@ -288,12 +290,12 @@ function ProductRail({
   );
 }
 
-function RoomStrip({ room, rooms, showPhotos }) {
+function RoomStrip({ room, rooms }) {
   return (
-    <nav className="room-strip" aria-label="Jump to a room">
+    <nav className="room-strip" style={{ "--rooms": Math.min(rooms.length, 6) }} aria-label="Jump to a room">
       {rooms.map((next) => (
         <Link key={next.id} to={roomPath(next.id)} aria-current={next.id === room.id ? "page" : undefined}>
-          <img src={showPhotos ? next.thumbnail : undefined} width="75" height="50" alt="" decoding="async" />
+          <img src={next.thumbnail} width="75" height="50" alt="" decoding="async" />
           <span>{next.name}</span>
         </Link>
       ))}
@@ -324,9 +326,13 @@ export function RoomViewer({
   const navigate = useNavigate();
   const index = rooms.indexOf(room);
   const items = products
-    .filter((p) => p.room === room.id && p.roomObject)
+    .flatMap((p) => {
+      const placement = room.placements ? room.placements[p.id] : p.room === room.id && p.roomObject;
+      return placement ? [{ ...p, roomObject: placement }] : [];
+    })
     .sort((a, b) => (a.roomObject.order ?? 100) - (b.roomObject.order ?? 100));
   const selected = items.find((p) => p.id === selectedId);
+  const hasScale = items.some(p => p.roomObject.referenceMm);
   const adjacent = (offset) => rooms[(index + offset + rooms.length) % rooms.length];
 
   function choose(p, fromScene = false) {
@@ -357,7 +363,7 @@ export function RoomViewer({
     });
   }
   function keys(event) {
-    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || enlarged) return;
+    if (rooms.length < 2 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || enlarged) return;
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
     const forward = event.key === "ArrowRight";
@@ -383,7 +389,7 @@ export function RoomViewer({
     }
   }
 
-  const arrows = [-1, 1].map((offset) => {
+  const arrows = rooms.length > 1 && [-1, 1].map((offset) => {
     const next = adjacent(offset);
     return (
       <Link
@@ -412,7 +418,6 @@ export function RoomViewer({
     retry,
   };
   const sceneProps = { room, items, selected, onSelect: (p) => choose(p, true), guide };
-  const showPhotos = !status || Boolean(retry);
   return (
     <div className="showroom">
       <div className="room-heading">
@@ -434,33 +439,30 @@ export function RoomViewer({
       </div>
       <div className="room-layout" onKeyDown={keys}>
         <figure className="room-figure">
-          {showPhotos ? (
-            <Scene {...sceneProps} arrows={arrows} expand={() => enlarge(true)} />
-          ) : (
-            <div className="scene" aria-hidden="true" />
-          )}
+          <Scene {...sceneProps} arrows={arrows} expand={() => enlarge(true)} />
           <figcaption>
             <span>
               <i aria-hidden="true" />
-              AI-generated room <b aria-hidden="true">·</b> Approximate scale
+              {room.caption || (room.placements ? "Room photograph" : "AI-generated room")}
+              {hasScale && <> <b aria-hidden="true">·</b> Approximate scale</>}
             </span>
-            <details className="scale-help">
+            {hasScale && <details className="scale-help">
               <summary>
                 About scale <Icon name="info" />
               </summary>
               <p>
-                {room.rendered
-                  ? "The room was rendered from the makers’ product photos. The 10 cm guide uses a published product dimension or a nearby room feature at the item’s depth."
+                {room.scaleNote || (room.rendered
+                  ? "The 10 cm guide uses a product dimension or a nearby room feature at the item’s depth."
                   : "Product photos are sized using the " +
                     room.reference.toLowerCase() +
-                    " as a reference. Select an item for its measurements and a 10 cm guide at its position."}
+                    " as a reference. Select an item for its measurements and a 10 cm guide at its position.")}
               </p>
-            </details>
+            </details>}
           </figcaption>
         </figure>
         <ProductRail {...railProps} focusRef={heading} />
       </div>
-      <RoomStrip room={room} rooms={rooms} showPhotos={showPhotos} />
+      {rooms.length > 1 && <RoomStrip room={room} rooms={rooms} />}
       {enlarged && (
         <Dialog title={room.title} className="scene-dialog" onClose={() => enlarge(false)}>
           <div className="large-scene-layout">

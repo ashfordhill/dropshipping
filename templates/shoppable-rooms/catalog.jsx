@@ -1,7 +1,6 @@
 import React from "react";
 import { Link } from "react-router";
 import { Icon } from "./icons";
-import { rooms, roomById } from "./rooms";
 
 const searchable = (text) =>
   text
@@ -10,13 +9,14 @@ const searchable = (text) =>
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "");
 
-export function Catalog({ products, query, filter, setFilters, back, price, add, status, retry }) {
+export function Catalog({ products, rooms, query, filter, setFilters, back, price, add, status, retry }) {
   const words = searchable(query.trim()).split(/\s+/).filter(Boolean);
   const matches = products
     .filter((p) => {
-      if (filter && p.room !== filter) return false;
+      const locations = p.roomIds?.length ? p.roomIds : [p.room];
+      if (filter && !locations.includes(filter)) return false;
       const text = searchable(
-        [p.name, p.kind, roomById[p.room]?.name, p.terms, p.summary, p.description].join(" "),
+        [p.name, p.kind, ...rooms.filter(r => locations.includes(r.id)).map(r => r.name), p.terms, p.summary, p.description].join(" "),
       );
       return words.every((word) => text.includes(word));
     })

@@ -1,0 +1,16 @@
+[{
+  "id": "oak-paddle-board",
+  "room": "window-counter",
+  "name": "Oak paddle board",
+  "kind": "Serving board",
+  "price": 3200,
+  "summary": "A small oak board with a rounded handle.",
+  "description": "An illustrative serving board from the Window Studio sample. A rounded shoulder and small hanging hole follow the grain of the oak.",
+  "specs": [["Material", "Oak"], ["Finish", "Oiled"]],
+  "thumbnail": "/images/oak-board-thumbnail.webp",
+  "views": [
+    { "src": "/images/oak-board-front.webp", "label": "Front", "alt": "The paddle board viewed face on." },
+    { "src": "/images/oak-board-profile.webp", "label": "Profile", "alt": "The side angle shows the board’s bevel and thickness." },
+    { "src": "/images/oak-board-handle.webp", "label": "Handle", "alt": "A close view of the grain and the hanging hole." }
+  ]
+}]
