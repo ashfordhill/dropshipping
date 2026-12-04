@@ -2,6 +2,7 @@
 
 <p align="center"><img src=".docs/main-idea.png" width="400"/></p>
 
+- [Background](#background)
 - [Storefront Demo](#storefront-demo)
   - [IKEA Ideas](#ikea-ideas)
   - [Live Demo](#live-demo)
@@ -10,6 +11,11 @@
   - [Jeeves v1](#jeeves-v1)
   - [Jeeves v0](#jeeves-v0)
 
+## Background
+
+My non-SWE, younger friend in Wales wanted to try direct-to-consumer dropshipping after hearing about it from some random person. He doesn’t like his job, has a limited support system and lives in a garage. He tends to be unfocused and I wanted to create something cool to encourage him. I’m trying to be a role model and friend. I bought a new domain recently and have published a version of the template for him and he was excited and showed his grandma. 
+
+A version of this template exists on that new domain as well. Wasn’t sure how things would turn out when I told him I’d make a site. If he wants to do anything with it, he will have to work at things himself. Not a business partner.
 
 ## Storefront Demo
 
